@@ -7,7 +7,7 @@ import Link from "next/link";
 import { type CSSProperties, type FocusEvent, useCallback, useEffect, useId, useReducer, useRef, useState } from "react";
 import { useSafeReducedMotion } from "@/components/motion";
 import { CompanyLogo } from "@/components/site/CompanyLogo";
-import { BANDS, BOWL, MARK_VIEWBOX } from "@/components/site/LogoMark";
+import { BANDS, BOWL, MARK_TONES, MARK_VIEWBOX } from "@/components/site/LogoMark";
 import { Arrow } from "@/components/site/primitives";
 import { heroCaption, heroHeadline, heroOrder } from "@/content/pages/home";
 import { type Company, companyById } from "@/content/site";
@@ -23,8 +23,13 @@ const COMPANIES = heroOrder.map((id) => companyById(id) as Company);
  * (1987) and DOPET Sales & Technologies (2019). The mark as a whole is the Group.
  */
 const BAND_FOR = [3, 2, 1, 0];
-/** Company accents tuned for legibility on dark photography (DOPET S&T: a lighter red beside DOPET's). */
-const ACCENT: Record<string, string> = { aatc: "#6CC951", dopet: "#EC4B43", dst: "#F4845F", pemco: "#8EAAE0" };
+/**
+ * Colours come from the Al-Ahed Holding logo only (brand rule), never from the companies' own brands. Each company
+ * takes the colour of its own crescent: the band fills in the exact logo colour (a full band looks like the logo),
+ * while the thin progress line and the arrow use the logo's dark-surface tone of the same band, so they stay visible.
+ */
+const BAND_FILL = BAND_FOR.map((b) => MARK_TONES.brand[b]);
+const BAND_LINE = BAND_FOR.map((b) => MARK_TONES.light[b]);
 
 /** One company is on screen this long; the progress bar and the band sweep share this clock. */
 const SLIDE_MS = 7000;
@@ -229,7 +234,7 @@ export function Hero({ locale, latest, openRoles = 0 }: { locale: Locale; latest
                     d={b.sweep}
                     pathLength={1}
                     fill="none"
-                    stroke={ACCENT[c.id]}
+                    stroke={BAND_FILL[i]}
                     strokeWidth={b.sweepWidth}
                     strokeDasharray="1 1"
                     style={{
@@ -301,7 +306,7 @@ export function Hero({ locale, latest, openRoles = 0 }: { locale: Locale; latest
                         key={runs[seg.verb]}
                         className="absolute inset-0 origin-left rtl:origin-right"
                         style={{
-                          background: ACCENT[c.id],
+                          background: BAND_LINE[seg.verb],
                           opacity: on ? 1 : 0,
                           transition: on ? "opacity 250ms ease-out" : `opacity 900ms ${EASE_SWAP}`,
                           ...(auto
@@ -354,7 +359,7 @@ export function Hero({ locale, latest, openRoles = 0 }: { locale: Locale; latest
                         className="group inline-flex items-center gap-2 text-[0.92rem] font-medium"
                       >
                         <span className="link-underline">{ar ? `اكتشف ${c.short.ar}` : `Explore ${c.short.en}`}</span>
-                        <span style={{ color: ACCENT[c.id] }}>
+                        <span style={{ color: BAND_LINE[i] }}>
                           <Arrow />
                         </span>
                       </Link>
