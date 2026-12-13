@@ -6,6 +6,7 @@ import { Intro } from "@/components/home/Intro";
 import { InvestorTeaser } from "@/components/home/InvestorTeaser";
 import { LatestNews } from "@/components/home/LatestNews";
 import { Partners } from "@/components/home/Partners";
+import { WhatWeDo } from "@/components/home/WhatWeDo";
 import { companyLabels, postTypes } from "@/content/site";
 import { type Locale, formatDate, isLocale, pick } from "@/i18n/config";
 import { href } from "@/i18n/dictionary";
@@ -46,6 +47,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero locale={locale} latest={latest} openRoles={jobs.length} />
       <Intro locale={locale} />
+      <WhatWeDo locale={locale} listing={share.visible === true} />
       <Companies locale={locale} />
       <Footprint locale={locale} />
       {partners && <Partners locale={locale} content={partners} />}

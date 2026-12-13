@@ -423,6 +423,44 @@
     transform: translateY(-6%);
   }
 }
+/*
+  "Where we're heading" (home): ripples leaving the oil drop, and the drop itself: near-black crude with a glossy
+  highlight and a slowly turning thin-film sheen in the four exact logo colours (the same look as the WebGL drops).
+*/
+@keyframes oilripple {
+  0% {
+    transform: scale(0.27);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@property --oil-sheen {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes oilsheen {
+  to {
+    --oil-sheen: 360deg;
+  }
+}
+.oil-drop {
+  background:
+    radial-gradient(circle at 33% 27%, rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0.4) 3.5%, rgba(255, 255, 255, 0) 9%),
+    radial-gradient(circle at 62% 74%, rgba(55, 104, 180, 0.35) 0, rgba(55, 104, 180, 0) 22%),
+    radial-gradient(circle at 50% 50%, #03060f 0, #050a1b 50%, rgba(5, 10, 27, 0.55) 63%, rgba(5, 10, 27, 0) 71%),
+    conic-gradient(from var(--oil-sheen), #3768b4, #0a6c31, #669f40, #274094, #3768b4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 70px rgba(55, 104, 180, 0.28);
+  animation: oilsheen 16s linear infinite;
+}
 /* Hero first paint: a quiet rise for the text, a fade for the mark. */
 @keyframes herorise {
   from {

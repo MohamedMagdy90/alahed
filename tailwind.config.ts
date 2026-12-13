@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
@@ -76,5 +77,14 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // `pin:` = screens big enough for pinned (sticky, scroll-driven) storytelling: the home "What we do" section.
+    // A variant rather than a raw `screens` entry, which would disable the `max-*` variants used across the site.
+    plugin(({ addVariant }) => {
+      addVariant("pin", "@media (min-width: 1024px) and (min-height: 700px)");
+      // Pinned but short (typical 13-15" laptops once the browser bar is taken off): tighter type and spacing.
+      addVariant("pin-short", "@media (min-width: 1024px) and (min-height: 700px) and (max-height: 820px)");
+    }),
+  ],
 } satisfies Config;
