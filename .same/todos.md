@@ -301,3 +301,21 @@
   Check processes with `ps -eo pid,args | grep "[n]ext dev"` (pgrep -f matches its own command line).
 - Local test data: live active people + messages exported to /tmp/people.json and loaded with tmp/people-import.js;
   portraits copied to storage/uploads/2026/11 (git-ignored).
+## 2026-12-13 — Group buildings slideshow (owner: "Al-Ahed has three buildings… slideshow… wow factor")
+- [x] components/site/BuildingsShow.tsx (variant feature | compact). Home Intro figure + "Who we are" mega menu.
+      Data = content/group.ts `properties` (+ image, alt, place, camera). Photos: public/images/buildings/
+      headquarters.jpg (owner's "AL-AHED HOLDING" sign photo), commercial.jpg (tall brise-soleil tower, portrait),
+      legacy.jpg (arched windows, grey canopy). Old hq.jpg (dusk) still used on leadership/careers/map/NOV post.
+- Transition "rising columns": rAF writes ONE clip-path staircase polygon on the incoming layer (6 cols feature, 4
+  compact; 900/760 ms per column, 90/80 ms stagger, reading side first, mirrored in AR) + svg light line on moving
+  column tops + outgoing dim 0.32 + incoming settle 1.06→1. Camera keyframes in globals.css (bldpush/bldpan/bldrise;
+  rise = 2:3 box in the 4:3 frame, -46% → -6%: the frame MUST stay 4:3 for "rise").
+- Clock = progress-line CSS animation (heroprogress) → onAnimationEnd advances (7 s feature, 4.2 s compact); pauses
+  off screen / keyboard focus / pause button; reduced motion = no auto-advance + instant swap.
+- Checks: tmp/buildings-check.mjs (29 checks: reveal, 7 s advance, pause, RTL arrow keys, menu advance, phone swipe,
+  containment, reduced motion, console) — local prod copy (tmp/local-start.sh, :3005) and live: 29/29.
+  Note: the home page has 15 role=tab elements (company tabs) → scope to the buildings figure.
+- [x] Commit a2716e5, release 20261213-161155 (SKIP_BUILD of the tested build; schema unchanged; 44 pages warm).
+- [ ] Owner: confirm which photo is the commercial building (Building 209, C Ring Road) and which is the legacy
+      building (Old Salata). Assumed tower = commercial, arched = legacy; swap = exchange `image`/`alt`/`camera`.
+- Workspace reset again before this task: prisma/dev.db malformed → test DB rebuilt in /tmp (db push + seed).
