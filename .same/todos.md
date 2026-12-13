@@ -269,9 +269,15 @@
 - OWNER RULE (2026-11-23): never use the local dev server. When a change is done and checked → deploy straight to
   production. Verify with Playwright against the live URL (BASE=https://alahed.142-93-222-165.sslip.io).
 - Shell: never put `!!` in a command (bash history expansion pastes the previous command in).
-- [x] Hero brand colours (owner: "filling colours only from the Al-Ahed Holding logo"): band fill = MARK_TONES.brand of
-      the company's own crescent (exact logo colours), progress line + Explore arrow = MARK_TONES.light of the same band
-      (exact dark blue vanishes on a 3 px line). Company ACCENT (DOPET red / DST orange) removed. Commit 7c236ee.
+- [x] Hero brand colours (owner: "filling colours only from the Al-Ahed Holding logo"). Company ACCENT (DOPET red / DST
+      orange) removed (7c236ee, release 20261213-093035). Owner then asked "are you sure these are the logo colours?":
+      sampled the logo PNGs with sharp → exactly 4 colours #3768B4 #274094 #0A6C31 #669F40 (outer → inner); the stored
+      MARK_TONES.brand was 1-2 points off → corrected. Hero line no longer uses MARK_TONES.light (not a logo colour):
+      exact band colour over a brighter track (bg-white/55 on the active verb), arrow neutral white. Commit 62261fc,
+      release 20261213-094720. Live pixel check (tmp herolive.mjs): band + line + rendered pixel = exact logo colour for
+      all 4 companies EN/AR. (The owner's violet-looking screenshot = PEMCO #274094 over the teal sea photo, mid-handover.)
+      Rule: "logo colours" = these 4 exact values only, no lifted variants. MARK_TONES.light still exists for the logo
+      drawn on navy elsewhere (map HQ mark, partners hub) → mention to owner if strictness applies there too.
       BRAND RULE: Group-level UI uses logo colours only. Company colours remain on the company pages (TINT) and the home
       map site dots (Footprint DOT: DOPET red, DST pink) → asked owner whether the map dots should follow the rule too.
 - Reset 2026-12-13 09:17: /tmp wiped + .git emptied + dev server auto-started. Recovery: clone into /tmp, then if a
