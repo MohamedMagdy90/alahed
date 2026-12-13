@@ -280,6 +280,21 @@
       drawn on navy elsewhere (map HQ mark, partners hub) → mention to owner if strictness applies there too.
       BRAND RULE: Group-level UI uses logo colours only. Company colours remain on the company pages (TINT) and the home
       map site dots (Footprint DOT: DOPET red, DST pink) → asked owner whether the map dots should follow the rule too.
+- [x] Partners section editable (owner request): Admin → Partners & clients (/admin/partners, editors + admins, EN/AR).
+      Setting key "partners" (no schema change); lib/settings.ts PartnersSection + defaultPartners (= old hard-coded
+      content) + normalizePartners + partnersView (AR falls back to EN per field); lib/admin/partners.ts savePartners
+      (zod, max 60 names per list); queries getPartnersSection; components/admin/PartnersManager.tsx (section texts,
+      2 name lists: optional Arabic name, hide, reorder, delete, add / paste a list, duplicate badge, sticky save bar,
+      beforeunload); home Partners.tsx renders `content` (columns = longer list, tighter rows past 16, empty side hidden,
+      section id="partners"). Commit d4489f6, release 20261213-101912. DB backup pre-partners-20261213-101936.db.
+      The OWNER edited it right after the deploy (15 manufacturers incl. EMERSON, Honeywell Sundyne, AGGREKO…; 15
+      operators incl. Qatar Shell, Nebras Energy…; intro/captions "AL AHED TRADING"). Live e2e (tmp/partners-e2e.mjs:
+      login → hide ESAB + add test name → save → home shows it → restore → home lists identical to before) passed;
+      owner content untouched. Arabic text fields still hold the original Arabic (owner changed English only).
+      NOTE: tmp/partners-e2e.mjs writes to the LIVE content (restores exactly) → only run it when needed.
+- Reset 2026-12-13 ~10:28 (mid-deploy, after activation): release was complete (pages warm, image check ok);
+  .git restored from origin (rm -rf the stray .git first, then move), Playwright reinstalled. Test scripts now live in
+  /home/project/tmp (survives resets), run from /tmp/pw after `. ./env.sh`.
 - Reset 2026-12-13 09:17: /tmp wiped + .git emptied + dev server auto-started. Recovery: clone into /tmp, then if a
   stray empty `.git` exists the move nests it (.git/.git) → move it up. Playwright: npm i, `npx playwright install
   chromium` (exits non-zero on the host check — that's fine), then `bash libs.sh` separately.
