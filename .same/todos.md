@@ -269,5 +269,14 @@
 - OWNER RULE (2026-11-23): never use the local dev server. When a change is done and checked → deploy straight to
   production. Verify with Playwright against the live URL (BASE=https://alahed.142-93-222-165.sslip.io).
 - Shell: never put `!!` in a command (bash history expansion pastes the previous command in).
+- [x] Hero brand colours (owner: "filling colours only from the Al-Ahed Holding logo"): band fill = MARK_TONES.brand of
+      the company's own crescent (exact logo colours), progress line + Explore arrow = MARK_TONES.light of the same band
+      (exact dark blue vanishes on a 3 px line). Company ACCENT (DOPET red / DST orange) removed. Commit 7c236ee.
+      BRAND RULE: Group-level UI uses logo colours only. Company colours remain on the company pages (TINT) and the home
+      map site dots (Footprint DOT: DOPET red, DST pink) → asked owner whether the map dots should follow the rule too.
+- Reset 2026-12-13 09:17: /tmp wiped + .git emptied + dev server auto-started. Recovery: clone into /tmp, then if a
+  stray empty `.git` exists the move nests it (.git/.git) → move it up. Playwright: npm i, `npx playwright install
+  chromium` (exits non-zero on the host check — that's fine), then `bash libs.sh` separately.
+  Check processes with `ps -eo pid,args | grep "[n]ext dev"` (pgrep -f matches its own command line).
 - Local test data: live active people + messages exported to /tmp/people.json and loaded with tmp/people-import.js;
   portraits copied to storage/uploads/2026/11 (git-ignored).

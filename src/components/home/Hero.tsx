@@ -24,12 +24,12 @@ const COMPANIES = heroOrder.map((id) => companyById(id) as Company);
  */
 const BAND_FOR = [3, 2, 1, 0];
 /**
- * Colours come from the Al-Ahed Holding logo only (brand rule), never from the companies' own brands. Each company
- * takes the colour of its own crescent: the band fills in the exact logo colour (a full band looks like the logo),
- * while the thin progress line and the arrow use the logo's dark-surface tone of the same band, so they stay visible.
+ * Colours come from the Al-Ahed Holding logo only, in its exact values (brand rule): never the companies' own brand
+ * colours, never lightened variants. Each company takes the colour of its own crescent for its band and for the
+ * progress line under its verb. The active line runs over a brighter track so the logo's dark blue and green stay
+ * visible on the dark photo; the Explore arrow is neutral white.
  */
 const BAND_FILL = BAND_FOR.map((b) => MARK_TONES.brand[b]);
-const BAND_LINE = BAND_FOR.map((b) => MARK_TONES.light[b]);
 
 /** One company is on screen this long; the progress bar and the band sweep share this clock. */
 const SLIDE_MS = 7000;
@@ -301,12 +301,17 @@ export function Hero({ locale, latest, openRoles = 0 }: { locale: Locale; latest
                     }`}
                   >
                     {seg.text}
-                    <span aria-hidden className="absolute inset-x-0 -bottom-[0.04em] h-[3px] overflow-hidden rounded-full bg-white/15">
+                    <span
+                      aria-hidden
+                      className={`absolute inset-x-0 -bottom-[0.04em] h-[3px] overflow-hidden rounded-full transition-colors duration-700 ${
+                        on ? "bg-white/55" : "bg-white/15"
+                      }`}
+                    >
                       <span
                         key={runs[seg.verb]}
                         className="absolute inset-0 origin-left rtl:origin-right"
                         style={{
-                          background: BAND_LINE[seg.verb],
+                          background: BAND_FILL[seg.verb],
                           opacity: on ? 1 : 0,
                           transition: on ? "opacity 250ms ease-out" : `opacity 900ms ${EASE_SWAP}`,
                           ...(auto
@@ -359,9 +364,7 @@ export function Hero({ locale, latest, openRoles = 0 }: { locale: Locale; latest
                         className="group inline-flex items-center gap-2 text-[0.92rem] font-medium"
                       >
                         <span className="link-underline">{ar ? `اكتشف ${c.short.ar}` : `Explore ${c.short.en}`}</span>
-                        <span style={{ color: BAND_LINE[i] }}>
-                          <Arrow />
-                        </span>
+                        <Arrow />
                       </Link>
                     </div>
                   </div>

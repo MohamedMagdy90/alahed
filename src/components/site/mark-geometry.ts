@@ -39,8 +39,8 @@ export const BANDS = [
 export const BOWL = { x: 74.52, y: 83.08, r: 33.66 } as const;
 
 export const MARK_TONES = {
-  /** Exact logo colours, for white / pearl surfaces. */
-  brand: ["#3667B3", "#263F93", "#096A2F", "#659E3F"],
+  /** Exact logo colours (sampled from public/brand/icon.png and alahed-holding.png, outer → inner band). */
+  brand: ["#3768B4", "#274094", "#0A6C31", "#669F40"],
   /** The same hues lifted for dark surfaces (the logo's dark blue disappears on navy otherwise). */
   light: ["#7BA3E4", "#4E74D4", "#3AAA63", "#98D06B"],
   white: ["#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF"],
