@@ -45,8 +45,8 @@
 - Git repo in this folder, branch `develop`, remote `origin` = github.com/MohamedMagdy90/alahed (PUBLIC repo).
 - After EVERY meaningful change: `git add -A && git commit` (message via file, not heredoc) and `git push`.
 - Never deploy uncommitted work: the live release must always match a pushed commit.
-- [ ] Push blocked: workspace GitHub account `AmrDNAERP` has read-only access to the repo → owner must add
-  it as collaborator (Write), or reconnect GitHub as the owner. Then `git push -u origin develop`.
+- [x] Push works (verified 2026-12-13: `git push origin redesign` over https). Push right after every commit:
+  workspace resets wipe .git, and unpushed commits are lost.
 - [ ] Ask owner to make the repo private and remove `Archive.zip` from `main` (it contains a local .env + dev.db;
   prod secrets verified different, but it should not be public).
 ## Phase 4
@@ -319,3 +319,56 @@
 - [ ] Owner: confirm which photo is the commercial building (Building 209, C Ring Road) and which is the legacy
       building (Old Salata). Assumed tower = commercial, arched = legacy; swap = exchange `image`/`alt`/`camera`.
 - Workspace reset again before this task: prisma/dev.db malformed → test DB rebuilt in /tmp (db push + seed).
+## 2026-12-13 — Home "What we do" (oil drops) + "Where we're heading" (owner: oil-drop concept, wow factor)
+- Owner chose: include the investor figures (4,000+ employees, 95% on time and in full, 70+ yrs leadership) =
+  "approved for public use", and add "Where we're heading". PEMCO 1987 vs 1991 NOT answered → site.ts unchanged.
+- [x] content/pages/what-we-do.ts (5 steps: group → 3 segments → together; directions; people). Source = 2026
+      investor deck pp. 4-7 + trends/human-capital slides.
+- [x] components/home/oil-drops.ts: own WebGL renderer, metaball field Σ(r²/d²)² (separates cleanly; merged drop
+      of radius R = 3 coincident drops of R/⁴√3). Normal = gradient of dome height √(1-f^-½) × field-weighted r
+      (exact hemisphere for a lone drop, flat at saddles → no stray glints; gradient zeroed inside the overflow cap
+      → no centre dot). Sheen = 4 logo colours only, on the rim (fresnel^2.2) + faint film filaments. 2D fallback.
+- [x] OilStage.tsx (springs, satellites, labels follow drops, pointer lean, swipe; rAF only while on screen),
+      WhatWeDo.tsx (pinned 340vh track on `pin:`; tap/chips + auto split elsewhere), Horizon.tsx (ripples + 5
+      directions + people strip; investors link only when share.visible, else Governance).
+- Tailwind variants: `pin:` (≥1024w & ≥700h) and `pin-short:` (pinned & ≤820h → one-line heading, tight panels).
+- Checks: tmp/whatwedo-check.mjs (ONLY=desktop|fit|tablet|phone|reduce). Shader harness: tmp/oil.html +
+  tmp/oil-shot.mjs (bun build oil-drops.ts → /tmp/pw/oil.js) for quick visual iteration without a full build.
+- Fixes after the first test round: grid columns need `min-w-0` (the scrolling chip row widened the stage column to
+  865 px on an 820 px tablet); chip bleed is `-mx-5 px-5` only: the container has NO md padding here (only `2xl`
+  screen defined → padding stays 1.25rem; Timeline/Register/Rail use md:-mx-8, hidden by body overflow-x: clip).
+  Spring dt up to 0.1 s in ~16 ms sub-steps (slow devices: on time, not slow motion). Reduced motion: step bar
+  click sets the step directly. Current chip scrolls into view in its row (row only, never the page).
+- Perf: renderer created lazily (IntersectionObserver, rootMargin 100%) instead of at hydration: the shader
+  compile was a one-time 5.4 s main-thread stall on the first home load in headless (CPU WebGL); live site
+  without the section: ~0.2 s. Shader compile is non-blocking (KHR_parallel_shader_compile; render() returns
+  false until drawn; getExtension asked BEFORE compiling). Headless has no parallel compile (measured).
+- Local server note: the standalone server renames itself "next-server (v…)" → `pkill -f next-server`
+  (pkill -f "node server.js" misses it, then the new one fails with EADDRINUSE and the old one serves stale files).
+- Adaptive resolution in OilStage: 6 frames > 50 ms (decaying count) → canvas at 75 %, then 50 %.
+- Headless timing caveat: SwiftShader stalls single frames (up to ~1.4 s), delaying in-view detection → the
+  auto-split checks poll up to 6 s (local runs: 1.1-3.8 s). Live site WITHOUT the section had the same 5 s
+  first frame with motion on (hero), so that one is not from this section.
+- [x] Local final build: 55/55 (desktop 28, fit 8, tablet 6, phone 10, reduce 3). Commit 56ce943,
+      release 20261213-183418 (SKIP_BUILD of the tested build, schema unchanged; 44 pages warm, 0 not 200).
+- Run all groups in sequence: bash tmp/wwd-live.sh <BASE> <tag> → /tmp/pw/<tag>-<group>.log.
+- Live after 183418: 54/55, the miss = reduced-motion scroll timing; rerun alone on live passed (29 ms).
+- [x] Small CSS oil drop (Horizon): sheen animation paused off screen (it animates @property --oil-sheen = repaint
+      every frame). Commit dcaf1f4, release 20261213-190133 (tested build: desktop 30/30, phone 10/10).
+- Live 190133 suite: 54/55 + 2 EN desktop misses → profiled, NOT a test artifact: 5.1 s main-thread self time in
+  initGL, all in getContext("webgl") (sync round trip to the GPU process, busy with the page; 8 ms on a blank page).
+  It ran in the same frame as the jump (warm observer) → step/labels waited. Fix: renderer created in
+  requestIdleCallback (timeout 1 s; setTimeout 60 ms fallback for Safari); frame loop places labels meanwhile.
+  Tools: tmp/wwd-stall.mjs (long tasks + frame gaps), tmp/wwd-profile.mjs (CDP CPU profile by function),
+  tmp/wwd-glcalls.mjs (times each WebGL setup call).
+- RESET 2026-12-13 ~22:19 during the build of the idle fix: /tmp wiped, .git emptied, next dev auto-started.
+  Unpushed commits 56ce943 + dcaf1f4 lost (files intact) → recommitted as 68d9be4 and PUSHED (push works now
+  from this workspace over https: the old "push blocked" note is outdated).
+- [x] Idle fix: local 57/57 and LIVE 57/57 (desktop 30, fit 8, tablet 6, phone 10, reduce 3; reduced-motion
+      scroll check now passes; labels placed 0.4 s after a jump vs > 6 s before). Release 20261213-230825 = 68d9be4.
+- Headless-only effects, measured (not site bugs): fresh-browser first frame after a jump can stall 3-6 s with an
+  idle main thread (compositor); CPU WebGL getContext takes 0.5-2.6 s. Auto-split polls up to 12 s.
+- Twice under heavy host load a test page had no #what-we-do (warm-up timed out). Not reproduced in 8 probe
+  loads (tmp/wwd-missing.mjs); no loading.tsx/error.tsx in the route. whatwedo-check now prints URL/title/
+  sections/errors when it happens → read that before guessing.
+- [ ] Owner: PEMCO founding year (site says 1987, deck says incorporated independently in 1991).
