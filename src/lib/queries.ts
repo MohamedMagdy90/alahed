@@ -5,11 +5,13 @@ import { db } from "./db";
 import {
   type IrContact,
   type LeaderMessages,
+  type PartnersSection,
   type ShareInfo,
   SETTING_KEYS,
   defaultIrContact,
   defaultLeaderMessages,
   defaultShare,
+  normalizePartners,
 } from "./settings";
 
 const published = () => ({ status: "published", publishedAt: { lte: new Date() } });
@@ -136,6 +138,10 @@ export const getShareInfo = cache(() => getSetting<ShareInfo>(SETTING_KEYS.share
 /** Whether anything about the listing (share information, Investors page, IR links) is shown on the website. */
 export const getListingVisible = async () => (await getShareInfo()).visible === true;
 export const getIrContact = () => getSetting<IrContact>(SETTING_KEYS.irContact, defaultIrContact);
+/** Home page partners section as saved in the admin panel (the built-in defaults until it is first saved). */
+export async function getPartnersSection(): Promise<PartnersSection> {
+  return normalizePartners(await getSetting<Partial<PartnersSection>>(SETTING_KEYS.partners, {}));
+}
 
 /** Visible leadership messages with their (active or not) person, in the order set in the admin panel. */
 export async function getLeaderMessages() {

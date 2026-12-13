@@ -9,12 +9,20 @@ import { Partners } from "@/components/home/Partners";
 import { companyLabels, postTypes } from "@/content/site";
 import { type Locale, formatDate, isLocale, pick } from "@/i18n/config";
 import { href } from "@/i18n/dictionary";
-import { getLatestPosts, getOpenJobs, getShareInfo } from "@/lib/queries";
+import { getLatestPosts, getOpenJobs, getPartnersSection, getShareInfo } from "@/lib/queries";
+import { partnersView } from "@/lib/settings";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "en";
-  const [posts, share, jobs] = await Promise.all([getLatestPosts({ limit: 5, featuredFirst: false }), getShareInfo(), getOpenJobs()]);
+  const [posts, share, jobs, partnersSection] = await Promise.all([
+    getLatestPosts({ limit: 5, featuredFirst: false }),
+    getShareInfo(),
+    getOpenJobs(),
+    getPartnersSection(),
+  ]);
+  // Admin → Partners & clients; null when the section is switched off or both lists are empty.
+  const partners = partnersView(partnersSection, locale);
   const ar = locale === "ar";
   const roles: CtaRole[] = jobs.slice(0, 3).map((j) => ({
     id: j.id,
@@ -40,7 +48,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Intro locale={locale} />
       <Companies locale={locale} />
       <Footprint locale={locale} />
-      <Partners locale={locale} />
+      {partners && <Partners locale={locale} content={partners} />}
       {share.visible === true && <InvestorTeaser locale={locale} share={share} />}
       <LatestNews locale={locale} posts={posts} />
       <CareersCta locale={locale} roles={roles} total={jobs.length} />

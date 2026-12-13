@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   UserCog,
   UsersRound,
+  Waypoints,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -59,6 +60,7 @@ export function AdminShell({
         { href: base, label: d.nav.dashboard, icon: LayoutGrid, exact: true },
         { href: `${base}/posts`, label: d.nav.posts, icon: Newspaper },
         { href: `${base}/people`, label: d.nav.people, icon: UsersRound },
+        { href: `${base}/partners`, label: d.nav.partners, icon: Waypoints },
         { href: `${base}/jobs`, label: d.nav.jobs, icon: BriefcaseBusiness },
         { href: `${base}/documents`, label: d.nav.documents, icon: FileText },
       ],

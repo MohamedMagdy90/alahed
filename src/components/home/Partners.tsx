@@ -4,11 +4,11 @@ import { useInView } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSafeReducedMotion } from "@/components/motion";
 import { LogoMark } from "@/components/site/LogoMark";
-import { clients, companies } from "@/content/site";
 import type { Locale } from "@/i18n/config";
+import type { PartnersView } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
-const ROW = 46; // px per manufacturer row (desktop)
+const ROW = 46; // px per row of the longer list (desktop)
 const IN = "#3F9A2C"; // leaf-600: flows into the Group
 const OUT = "#1F4FA8"; // brand: flows out to operators
 
@@ -19,15 +19,27 @@ type Geo = { w: number; h: number; hub: { x: number; y: number; r: number }; in:
 const dur = (i: number, side: Side) => `${(side === "in" ? 3.6 : 3.1) + ((i * 37) % 17) / 10}s`;
 const delay = (i: number) => `${-(((i * 53) % 29) / 10)}s`;
 
-export function Partners({ locale }: { locale: Locale }) {
+/**
+ * Manufacturers → Al-Ahed → operators. Content (texts and both lists) comes from Admin → Partners & clients; the lists
+ * can be any length: both columns are as tall as the longer list, and the shorter one spreads evenly along it.
+ */
+export function Partners({ locale, content }: { locale: Locale; content: PartnersView }) {
   const ar = locale === "ar";
-  const principals = companies.find((c) => c.id === "aatc")?.partners ?? [];
+  const ins = content.manufacturers;
+  const outs = content.operators;
+  const rows = Math.max(ins.length, outs.length, 1);
+  // Long lists get slightly tighter rows so the diagram stays within reach.
+  const row = rows > 16 ? Math.max(32, Math.floor((ROW * 16) / rows)) : ROW;
+  const listKey = `${ins.map((n) => n.id).join(",")}|${outs.map((n) => n.id).join(",")}`;
   const reduce = useSafeReducedMotion();
 
   const wrap = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLDivElement>(null);
   const inRefs = useRef<(HTMLLIElement | null)[]>([]);
   const outRefs = useRef<(HTMLLIElement | null)[]>([]);
+  // Drop refs left over from a longer list (after an edit in the admin panel).
+  inRefs.current.length = ins.length;
+  outRefs.current.length = outs.length;
   const [geo, setGeo] = useState<Geo | null>(null);
   const inView = useInView(wrap, { amount: 0.2 });
   // The phone/tablet diagram is a separate block: it animates only while it is on screen too (it used to run from
@@ -74,63 +86,63 @@ export function Partners({ locale }: { locale: Locale }) {
     setGeo({ w: box.width, h: box.height, hub, in: a.paths, out: b.paths, inPts: a.pts, outPts: b.pts });
   }, []);
 
+  // Re-measured on resize, once the fonts are in, and whenever the lists change.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: listKey is the trigger (the lists are read through refs)
   useEffect(() => {
     measure();
     const ro = new ResizeObserver(() => measure());
     if (wrap.current) ro.observe(wrap.current);
     document.fonts?.ready.then(() => measure()).catch(() => {});
     return () => ro.disconnect();
-  }, [measure]);
+  }, [measure, listKey]);
 
   // When nobody is pointing, the diagram quietly traces one connection at a time, alternating sides.
   useEffect(() => {
     if (!inView || pointer || reduce) return;
+    const sides = ([["in", ins.length], ["out", outs.length]] as [Side, number][]).filter(([, n]) => n > 0);
+    if (!sides.length) return;
     let k = 0;
     const tick = () => {
-      const side: Side = k % 2 === 0 ? "in" : "out";
-      const n = side === "in" ? principals.length : clients.length;
+      const [side, n] = sides[k % sides.length];
       setHl({ side, i: (k * 5 + 2) % n });
       k += 1;
     };
     tick();
     const id = window.setInterval(tick, 1900);
     return () => window.clearInterval(id);
-  }, [inView, pointer, reduce, principals.length]);
+  }, [inView, pointer, reduce, ins.length, outs.length]);
 
   const running = inView && !reduce;
   const isOn = (side: Side, i: number) => hl?.side === side && hl.i === i;
 
   const header = (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-      <h2 className="text-balance font-display text-display-lg font-normal text-ink lg:col-span-7">
-        {ar ? "من كبرى الشركات المصنّعة في العالم إلى مشغّلي الطاقة في قطر" : "From the world’s manufacturers to Qatar’s operators"}
-      </h2>
-      <p className="max-w-xl text-pretty text-[1.05rem] leading-relaxed text-haze lg:col-span-5">
-        {ar
-          ? "تمثّل العهد للتجارة والمقاولات ودوبت للمبيعات والتكنولوجيا أكثر من 50 علامة تجارية عالمية في قطر، نعرض هنا مجموعة مختارة منها. وتخدم شركات المجموعة الأربع كبرى المشغّلين والشركات الصناعية في الدولة."
-          : "Al-Ahed T&C and DOPET Sales & Technologies represent more than 50 international brands in Qatar; a selection is shown here. The Group’s four companies serve the country’s major operators and industrial companies."}
-      </p>
+      <h2 className="text-balance font-display text-display-lg font-normal text-ink lg:col-span-7">{content.title}</h2>
+      {content.intro && <p className="max-w-xl text-pretty text-[1.05rem] leading-relaxed text-haze lg:col-span-5">{content.intro}</p>}
     </div>
   );
 
-  const colTitle = (t: string, sub: string, align: "end" | "start") => (
-    <div className={cn("pb-6", align === "end" ? "text-end lg:pe-7" : "text-start lg:ps-7")}>
-      <p className="font-display text-[1.15rem] text-ink">{t}</p>
-      <p className="mt-1 text-[0.85rem] text-haze">{sub}</p>
-    </div>
-  );
+  const colTitle = (t: string, sub: string, align: "end" | "start") =>
+    t || sub ? (
+      <div className={cn("pb-6", align === "end" ? "text-end lg:pe-7" : "text-start lg:ps-7")}>
+        {t && <p className="font-display text-[1.15rem] text-ink">{t}</p>}
+        {sub && <p className="mt-1 text-[0.85rem] text-haze">{sub}</p>}
+      </div>
+    ) : (
+      <div />
+    );
 
   return (
-    <section className="relative overflow-hidden bg-pearl-50 py-24 md:py-32">
+    <section id="partners" className="relative scroll-mt-24 overflow-hidden bg-pearl-50 py-24 md:py-32">
       <div className="container">
         {header}
 
         {/* ------------------------------------------------ desktop: live network */}
         <div className="mt-16 hidden lg:block" onPointerEnter={() => setPointer(true)} onPointerLeave={() => setPointer(false)}>
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)]">
-            {colTitle(ar ? "شركات مصنّعة نمثّلها" : "Manufacturers we represent", ar ? "عبر العهد للتجارة والمقاولات" : "Through Al-Ahed T&C", "end")}
+            {ins.length ? colTitle(content.inTitle, content.inSub, "end") : <div />}
             <div />
-            {colTitle(ar ? "لمن نعمل" : "Who we work for", ar ? "المشغّلون والحقول" : "Operators and fields", "start")}
+            {outs.length ? colTitle(content.outTitle, content.outSub, "start") : <div />}
           </div>
 
           <div ref={wrap} className="relative grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] border-t border-ink/10 pt-6">
@@ -195,25 +207,25 @@ export function Partners({ locale }: { locale: Locale }) {
             )}
 
             {/* manufacturers */}
-            <ul style={{ height: principals.length * ROW }}>
-              {principals.map((n, i) => (
+            <ul className="flex flex-col justify-around" style={{ height: rows * row }}>
+              {ins.map((n, i) => (
                 <li
-                  key={n}
+                  key={n.id}
                   ref={(el) => {
                     inRefs.current[i] = el;
                   }}
                   onPointerEnter={() => setHl({ side: "in", i })}
                   className="flex items-center justify-end pe-7 text-end"
-                  style={{ height: ROW }}
+                  style={{ height: row }}
                 >
                   <span
-                    dir="ltr"
+                    dir="auto"
                     className={cn(
                       "font-display text-[1.08rem] leading-none transition-colors duration-300 xl:text-[1.14rem]",
                       isOn("in", i) ? "text-ink" : "text-ink/55",
                     )}
                   >
-                    {n}
+                    {n.name}
                   </span>
                 </li>
               ))}
@@ -225,31 +237,31 @@ export function Partners({ locale }: { locale: Locale }) {
                 <LogoMark className="h-full w-full" tone="brand" glint paused={!running} title={ar ? "شعار العهد القابضة" : "Al-Ahed Holding mark"} />
                 <div className="absolute inset-x-[-60%] top-full mt-10 text-center">
                   <p className="font-display text-[1.2rem] text-ink">{ar ? "العهد القابضة" : "Al-Ahed Holding"}</p>
-                  <p className="mt-1 text-[0.85rem] text-haze">{ar ? "العهد للتجارة والمقاولات · دوبت · بمكو" : "Al-Ahed T&C · DOPET · PEMCO"}</p>
+                  {content.hub && <p className="mt-1 text-[0.85rem] text-haze">{content.hub}</p>}
                 </div>
               </div>
             </div>
 
             {/* operators */}
-            <ul className="flex flex-col justify-around" style={{ height: principals.length * ROW }}>
-              {clients.map((n, i) => (
+            <ul className="flex flex-col justify-around" style={{ height: rows * row }}>
+              {outs.map((n, i) => (
                 <li
-                  key={n}
+                  key={n.id}
                   ref={(el) => {
                     outRefs.current[i] = el;
                   }}
                   onPointerEnter={() => setHl({ side: "out", i })}
                   className="flex items-center ps-7 text-start"
-                  style={{ height: ROW }}
+                  style={{ height: row }}
                 >
                   <span
-                    dir="ltr"
+                    dir="auto"
                     className={cn(
                       "font-display text-[1.2rem] leading-none transition-colors duration-300 xl:text-[1.3rem]",
                       isOn("out", i) ? "text-ink" : "text-ink/60",
                     )}
                   >
-                    {n}
+                    {n.name}
                   </span>
                 </li>
               ))}
@@ -259,30 +271,38 @@ export function Partners({ locale }: { locale: Locale }) {
 
         {/* ------------------------------------------------ mobile / tablet: stacked flow */}
         <div className="mt-14 lg:hidden">
-          {colTitle(ar ? "شركات مصنّعة نمثّلها" : "Manufacturers we represent", ar ? "عبر العهد للتجارة والمقاولات" : "Through Al-Ahed T&C", "start")}
-          <ul className="grid grid-cols-2 gap-x-6 border-t border-ink/10 sm:grid-cols-3">
-            {principals.map((n) => (
-              <li key={n} className="border-b border-ink/10 py-3.5 font-display text-[1rem] text-ink/80">
-                <span dir="ltr">{n}</span>
-              </li>
-            ))}
-          </ul>
+          {ins.length > 0 && (
+            <>
+              {colTitle(content.inTitle, content.inSub, "start")}
+              <ul className="grid grid-cols-2 gap-x-6 border-t border-ink/10 sm:grid-cols-3">
+                {ins.map((n) => (
+                  <li key={n.id} className="border-b border-ink/10 py-3.5 font-display text-[1rem] text-ink/80">
+                    <span dir="auto">{n.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <div ref={flowRef} className="flex flex-col items-center py-4" aria-hidden>
-            <FlowLine color={IN} running={flowRunning} />
+            {ins.length > 0 && <FlowLine color={IN} running={flowRunning} />}
             <LogoMark className="my-3 h-24 w-24" tone="brand" glint paused={!flowRunning} />
             <p className="font-display text-[1.05rem] text-ink">{ar ? "العهد القابضة" : "Al-Ahed Holding"}</p>
-            <FlowLine color={OUT} running={flowRunning} />
+            {outs.length > 0 && <FlowLine color={OUT} running={flowRunning} />}
           </div>
 
-          {colTitle(ar ? "لمن نعمل" : "Who we work for", ar ? "المشغّلون والحقول" : "Operators and fields", "start")}
-          <ul className="grid grid-cols-2 gap-x-6 border-t border-ink/10 sm:grid-cols-3">
-            {clients.map((n) => (
-              <li key={n} className="border-b border-ink/10 py-3.5 font-display text-[1rem] text-ink/80">
-                <span dir="ltr">{n}</span>
-              </li>
-            ))}
-          </ul>
+          {outs.length > 0 && (
+            <>
+              {colTitle(content.outTitle, content.outSub, "start")}
+              <ul className="grid grid-cols-2 gap-x-6 border-t border-ink/10 sm:grid-cols-3">
+                {outs.map((n) => (
+                  <li key={n.id} className="border-b border-ink/10 py-3.5 font-display text-[1rem] text-ink/80">
+                    <span dir="auto">{n.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </section>
