@@ -10,6 +10,7 @@ import { companies, contact } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 import { getDict, href } from "@/i18n/dictionary";
 import { cn } from "@/lib/utils";
+import { BuildingsShow } from "./BuildingsShow";
 import { CompanyLogo } from "./CompanyLogo";
 import { Logo } from "./Logo";
 import { Arrow } from "./primitives";
@@ -315,14 +316,7 @@ export function Header({ locale, listing, listed }: { locale: Locale; listing: b
                           </li>
                         ))}
                       </ul>
-                      <div className="col-span-3">
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-pearl-100">
-                          <Image src="/images/hq.jpg" alt="" fill sizes="320px" className="object-cover" />
-                        </div>
-                        <p className="mt-3 text-[0.82rem] text-haze">
-                          {locale === "ar" ? "المقر الرئيسي للمجموعة · الدوحة" : "Group headquarters · Doha"}
-                        </p>
-                      </div>
+                      <BuildingsShow locale={locale} variant="compact" sizes="320px" className="col-span-3" />
                     </>
                   )}
                 </div>

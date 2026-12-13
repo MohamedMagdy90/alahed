@@ -47,11 +47,37 @@ export const management: { name: L10n; role: L10n; company?: CompanyId }[] = [
   { name: { en: "Parthiban Selvaraj", ar: "بارثيبان سيلفاراج" }, role: { en: "General Manager", ar: "المدير العام" }, company: "pemco" },
 ];
 
-/** Corporate & commercial property portfolio. */
-export const properties: { name: L10n; address: L10n }[] = [
-  { name: { en: "Headquarters", ar: "المقر الرئيسي" }, address: { en: "Building 207, C Ring Road, Doha", ar: "مبنى 207، الطريق الدائري الثالث، الدوحة" } },
-  { name: { en: "Commercial building", ar: "المبنى التجاري" }, address: { en: "Building 209, C Ring Road, Doha", ar: "مبنى 209، الطريق الدائري الثالث، الدوحة" } },
-  { name: { en: "Legacy building", ar: "المبنى التاريخي" }, address: { en: "Old Salata, the Group's former headquarters", ar: "السلطة القديمة، المقر الرئيسي السابق للمجموعة" } },
+/**
+ * How the buildings slideshow films each photo (components/site/BuildingsShow.tsx): "push" = slow move in,
+ * "pan" = slow drift along the façade, "rise" = a portrait photo tilting up from the street to the roofline.
+ */
+export type BuildingCamera = "push" | "pan" | "rise";
+/** Corporate & commercial property portfolio (photos supplied by the Group, 2026-11-24). */
+export const properties: { name: L10n; address: L10n; place: L10n; image: string; alt: L10n; camera: BuildingCamera }[] = [
+  {
+    name: { en: "Headquarters", ar: "المقر الرئيسي" },
+    address: { en: "Building 207, C Ring Road, Doha", ar: "مبنى 207، الطريق الدائري الثالث، الدوحة" },
+    place: { en: "C Ring Road, Doha", ar: "الطريق الدائري الثالث، الدوحة" },
+    image: "/images/buildings/headquarters.jpg",
+    alt: { en: "Al-Ahed Holding headquarters on C Ring Road, Doha", ar: "مقر العهد القابضة على الطريق الدائري الثالث في الدوحة" },
+    camera: "push",
+  },
+  {
+    name: { en: "Commercial building", ar: "المبنى التجاري" },
+    address: { en: "Building 209, C Ring Road, Doha", ar: "مبنى 209، الطريق الدائري الثالث، الدوحة" },
+    place: { en: "C Ring Road, Doha", ar: "الطريق الدائري الثالث، الدوحة" },
+    image: "/images/buildings/commercial.jpg",
+    alt: { en: "Al-Ahed commercial building, Doha", ar: "المبنى التجاري للعهد في الدوحة" },
+    camera: "rise",
+  },
+  {
+    name: { en: "Legacy building", ar: "المبنى التاريخي" },
+    address: { en: "Old Salata, the Group's former headquarters", ar: "السلطة القديمة، المقر الرئيسي السابق للمجموعة" },
+    place: { en: "Old Salata, Doha", ar: "السلطة القديمة، الدوحة" },
+    image: "/images/buildings/legacy.jpg",
+    alt: { en: "The Group's former headquarters in Old Salata, Doha", ar: "المقر الرئيسي السابق للمجموعة في السلطة القديمة، الدوحة" },
+    camera: "pan",
+  },
 ];
 
 export const footprint = {

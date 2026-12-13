@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BuildingsShow } from "@/components/site/BuildingsShow";
 import { TextLink } from "@/components/site/primitives";
 import { aboutStatement, facts, sectorsSentence } from "@/content/pages/home";
 import type { Locale } from "@/i18n/config";
@@ -21,18 +21,9 @@ export function Intro({ locale }: { locale: Locale }) {
               <TextLink href={href(locale, "/leadership")}>{ar ? "القيادة" : "Leadership"}</TextLink>
             </div>
           </div>
-          <figure className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-pearl-200">
-              <Image
-                src="/images/hq.jpg"
-                alt={ar ? "مقر العهد القابضة في الدوحة" : "Al-Ahed Holding headquarters, Doha"}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-3 text-[0.85rem] text-haze">{ar ? "المقر الرئيسي للمجموعة، الدوحة" : "Group headquarters, Doha"}</figcaption>
-          </figure>
+          {/* The Group's three buildings: headquarters, commercial building, legacy building (content/group.ts). */}
+          <BuildingsShow locale={locale} sizes="(min-width: 1024px) 40vw, 100vw" className="lg:col-span-5" />
+        
         </div>
 
         {/*

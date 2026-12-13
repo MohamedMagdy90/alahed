@@ -394,6 +394,35 @@
     transform: scale(1.06);
   }
 }
+/*
+  Group buildings slideshow (BuildingsShow): one slow camera move per photo, compositor-only, paused with the
+  slideshow. "rise" moves a portrait photo (its own 2:3 box, twice the height of the 4:3 frame) from the street
+  (-46% = lower half in view) up to the roofline sign (-6%).
+*/
+@keyframes bldpush {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+@keyframes bldpan {
+  from {
+    transform: scale(1.1) translateX(2.5%);
+  }
+  to {
+    transform: scale(1.1) translateX(-2.5%);
+  }
+}
+@keyframes bldrise {
+  from {
+    transform: translateY(-46%);
+  }
+  to {
+    transform: translateY(-6%);
+  }
+}
 /* Hero first paint: a quiet rise for the text, a fade for the mark. */
 @keyframes herorise {
   from {
