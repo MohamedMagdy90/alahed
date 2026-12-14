@@ -106,8 +106,8 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", LegalDoc> = {
         id: "contact",
         title: { en: "Contact", ar: "التواصل" },
         body: {
-          en: ["For privacy questions or requests, contact Al-Ahed Holding, P.O. Box 3266, Doha, State of Qatar — admin@alahed.com.qa."],
-          ar: ["لأي استفسارات أو طلبات تتعلق بالخصوصية، يرجى التواصل مع العهد القابضة، ص.ب 3266، الدوحة، دولة قطر — admin@alahed.com.qa."],
+          en: ["For privacy questions or requests, contact Al-Ahed Holding, P.O. Box 3266, Doha, State of Qatar — info@alahedholding.qa."],
+          ar: ["لأي استفسارات أو طلبات تتعلق بالخصوصية، يرجى التواصل مع العهد القابضة، ص.ب 3266، الدوحة، دولة قطر — info@alahedholding.qa."],
         },
       },
     ],

@@ -12,7 +12,7 @@ type Now = { t: number; wind: number; dir: number; rh: number; symbol: string | 
 type Payload = { ok: true; updated: string; sites: Record<string, Now | null> };
 
 const TTL = 30 * 60 * 1000;
-const UA = "AlAhedHolding/1.0 (+https://www.alahedholding.com; admin@alahed.com.qa)";
+const UA = "AlAhedHolding/1.0 (+https://www.alahedholding.com; info@alahedholding.qa)";
 let cache: { at: number; body: Payload } | null = null;
 let inflight: Promise<Payload | null> | null = null;
 

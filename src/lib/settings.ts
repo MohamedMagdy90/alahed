@@ -47,7 +47,7 @@ export type IrContact = {
 export const defaultIrContact: IrContact = {
   nameEn: "Investor Relations Department",
   nameAr: "إدارة علاقات المستثمرين",
-  email: "ir@alahedholding.com",
+  email: "info@alahedholding.qa",
   phone: "+974 4441 4022",
 };
 
