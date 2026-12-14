@@ -124,15 +124,28 @@ export default async function NewsPage({ params, searchParams }: P) {
         <div className="container">
           {filtered && (
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-              <p className="text-[0.95rem] text-haze">
-                <span className="num font-mono text-ink">{total}</span> {ar ? "نتيجة" : total === 1 ? "result" : "results"}
-                {q && (
-                  <>
-                    {" "}
-                    {ar ? "لـ" : "for"} “<span className="text-ink">{q}</span>”
-                  </>
-                )}
-              </p>
+              {ar ? (
+                <p className="text-[0.95rem] text-haze">
+                  {q ? (
+                    <>
+                      نتائج البحث عن «<span className="text-ink">{q}</span>»
+                    </>
+                  ) : (
+                    "عدد النتائج"
+                  )}
+                  : <span className="num font-mono text-ink">{total}</span>
+                </p>
+              ) : (
+                <p className="text-[0.95rem] text-haze">
+                  <span className="num font-mono text-ink">{total}</span> {total === 1 ? "result" : "results"}
+                  {q && (
+                    <>
+                      {" "}
+                      for “<span className="text-ink">{q}</span>”
+                    </>
+                  )}
+                </p>
+              )}
               <Link href={href(locale, "/news")} className="text-[0.88rem] text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                 {ar ? "مسح عوامل التصفية" : "Clear filters"}
               </Link>

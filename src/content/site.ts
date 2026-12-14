@@ -68,11 +68,11 @@ export const companies: Company[] = byFounding([
     legal: { en: "Al-Ahed Trading & Contracting Co. W.L.L.", ar: "شركة العهد للتجارة والمقاولات ذ.م.م" },
     tagline: {
       en: "Internationally reputed brands, delivered at Qatar's doorstep.",
-      ar: "علامات تجارية عالمية مرموقة، في متناول السوق القطري.",
+      ar: "علامات تجارية عالمية مرموقة في متناول السوق القطرية.",
     },
     summary: {
       en: "The Group's founding company. Since 1975, Al-Ahed T&C has supplied original-equipment-manufacturer (OEM) products to Qatar's energy sector through exclusive agency agreements with world-leading brands, including John Crane, Sundyne, SPX FLOW, NOV, Flexitallic, PPG and ESAB, backed by local service centres and after-sales support.",
-      ar: "الشركة المؤسِّسة للمجموعة. منذ عام 1975 تورّد العهد للتجارة والمقاولات منتجات الشركات المصنّعة الأصلية لقطاع الطاقة في قطر، بموجب اتفاقيات وكالة حصرية مع علامات عالمية رائدة، منها جون كرين وسندين وإس بي إكس فلو وإن أو في وفليكسيتاليك وبي بي جي وإيساب، مدعومةً بمراكز خدمة محلية ودعم ما بعد البيع.",
+      ar: "الشركة المؤسِّسة للمجموعة. تورّد العهد للتجارة والمقاولات منذ عام 1975 منتجات الشركات المصنّعة الأصلية إلى قطاع الطاقة في قطر، بموجب اتفاقيات وكالة حصرية مع علامات عالمية رائدة، منها جون كرين وسندين وSPX FLOW وNOV وفليكسيتاليك وPPG وإيساب، وتساندها في ذلك مراكز خدمة محلية وخدمات ما بعد البيع.",
     },
     about: {
       en: [
@@ -80,8 +80,8 @@ export const companies: Company[] = byFounding([
         "Its portfolio covers rotating equipment, process equipment and fittings, electrical and instrumentation, coatings and chemicals, and a showroom for industrial trade. Field service engineers, Qatar's first dry gas seal repair and testing facility at Ras Laffan and an exclusive ESAB service centre keep that equipment running.",
       ],
       ar: [
-        "تأسست العهد للتجارة والمقاولات عام 1975، وهي شركة مملوكة بالكامل للعهد القابضة. وتمثّل جون كرين وسندين في قطر منذ أكثر من 40 عامًا، وحصلت على تصنيف الفئة الأولى في برنامج شركاء ChannelONE التابع لسندين.",
-        "وتشمل محفظتها معدات الدوران، ومعدات العمليات والتجهيزات، والأنظمة الكهربائية والأجهزة الدقيقة، والطلاءات والمواد الكيميائية، إلى جانب صالة عرض للتجارة الصناعية. ويدعم ذلك مهندسو خدمة ميدانية، وأول منشأة في قطر لإصلاح واختبار موانع تسرب الغاز الجاف في رأس لفان، ومركز خدمة حصري لإيساب.",
+        "تأسست العهد للتجارة والمقاولات عام 1975، وهي شركة تابعة مملوكة بالكامل للعهد القابضة. وتمثّل جون كرين وسندين في قطر منذ أكثر من 40 عامًا، وقد صُنّفت ضمن الفئة الأولى في برنامج ChannelONE لشركاء سندين.",
+        "وتشمل محفظتها المعدات الدوّارة، ومعدات العمليات وملحقاتها، والمعدات الكهربائية وأجهزة القياس والتحكم، والطلاءات والمواد الكيميائية، إلى جانب صالة عرض للمستلزمات الصناعية. ويحافظ على جاهزية هذه المعدات فريق من مهندسي الخدمة الميدانية، وأول منشأة في قطر لإصلاح موانع تسرب الغاز الجاف واختبارها في رأس لفان، ومركز خدمة حصري لإيساب.",
       ],
     },
     services: {
@@ -101,19 +101,19 @@ export const companies: Company[] = byFounding([
         "موانع التسرب الميكانيكية وموانع تسرب الغاز الجاف وأنظمة دعمها",
         "المضخات والضواغط: التوريد والخدمة الميدانية والعَمرات",
         "مضخات العمليات والخلاطات ووحدات حقن المواد الكيميائية",
-        "صمامات خطوط الأنابيب وأغطية الفتح السريع وحلول الكاشطات",
+        "صمامات خطوط الأنابيب وأغطية الإغلاق وحلول تنظيف الأنابيب بالكاشطات",
         "الحشوات ومنتجات منع التسرب الثابتة والفلاتر والمصافي",
-        "الإنارة المقاومة للانفجار والكابلات والأجهزة الدقيقة",
+        "الإنارة المقاومة للانفجار والكابلات وأجهزة القياس والتحكم",
         "الطلاءات الواقية والبحرية وكيماويات معالجة المياه",
         "معدات اللحام والأدوات ومعدات الوقاية الشخصية (صالة العرض)",
-        "إصلاح واختبار موانع تسرب الغاز الجاف في رأس لفان",
-        "خدمة وإصلاح ماكينات اللحام من إيساب",
+        "إصلاح موانع تسرب الغاز الجاف واختبارها في رأس لفان",
+        "صيانة ماكينات اللحام من إيساب وإصلاحها",
       ],
     },
     highlights: [
       { value: "1975", label: { en: "Established", ar: "سنة التأسيس" } },
       { value: "40+", label: { en: "Years representing John Crane and Sundyne", ar: "عامًا في تمثيل جون كرين وسندين" } },
-      { value: "Tier 1", label: { en: "Sundyne ChannelONE partner", ar: "شريك سندين ChannelONE" } },
+      { value: "Tier 1", label: { en: "Sundyne ChannelONE partner", ar: "شريك في برنامج ChannelONE لسندين" } },
       { value: "3", label: { en: "Service centres", ar: "مراكز خدمة" } },
     ],
     facilities: {
@@ -174,11 +174,11 @@ export const companies: Company[] = byFounding([
     },
     tagline: {
       en: "EPIC, shutdowns and construction for Qatar's energy operators.",
-      ar: "مشاريع الهندسة والتوريد والإنشاء والتشغيل، وعمليات الإيقاف والإنشاءات لمشغّلي الطاقة في قطر.",
+      ar: "مشاريع الهندسة والتوريد والتركيب والتشغيل، وعمليات الإيقاف، والإنشاءات لمشغّلي الطاقة في قطر.",
     },
     summary: {
       en: "Founded in 1981, DOPET is one of Qatar's largest companies undertaking EPIC projects onshore and offshore, shutdowns and turnarounds, maintenance services, technical manpower and workshop services for the oil and gas, petrochemical and utilities industries.",
-      ar: "تأسست دوبت عام 1981، وهي من أكبر الشركات في قطر في تنفيذ مشاريع الهندسة والتوريد والإنشاء والتشغيل في البر والبحر، وعمليات الإيقاف والصيانة الشاملة، وخدمات الصيانة، وتوفير القوى العاملة الفنية، وخدمات الورش لقطاعات النفط والغاز والبتروكيماويات والمرافق.",
+      ar: "تأسست دوبت عام 1981، وهي من كبرى الشركات القطرية العاملة في تنفيذ مشاريع الهندسة والتوريد والتركيب والتشغيل في البر والبحر، وعمليات الإيقاف والصيانة الشاملة، وخدمات الصيانة، وتوفير القوى العاملة الفنية، وخدمات الورش، لقطاعات النفط والغاز والبتروكيماويات والمرافق.",
     },
     about: {
       en: [
@@ -186,8 +186,8 @@ export const companies: Company[] = byFounding([
         "Fabrication shops, workshops and yards in Salwa Industrial Area, New Doha Industrial Area, Ras Laffan, Dukhan, Al Khor and Al Karaana support its site work. Its integrated quality, health, safety and environment management system is certified to ISO 9001, ISO 14001 and ISO 45001 by LRQA.",
       ],
       ar: [
-        "بفضل فريق متخصص من المهنيين وقوى عاملة قوية ومعدات متطورة، نفّذت دوبت مشاريع هندسة وتوريد وإنشاء وتشغيل ومهام متنوعة في تصنيع وتركيب الأنابيب والهياكل المعدنية، وأوعية الضغط والخزانات، والأعمال الكهربائية والأجهزة الدقيقة، وإصلاح الصمامات.",
-        "وتدعم أعمالها الميدانية ورشُ تصنيع وورش متخصصة وساحات في المنطقة الصناعية والمنطقة الصناعية الجديدة بالدوحة ورأس لفان ودخان والخور والكرعانة. ونظامها المتكامل لإدارة الجودة والصحة والسلامة والبيئة حاصل على شهادات الأيزو 9001 و14001 و45001 من LRQA.",
+        "بفضل فريق متفانٍ من المتخصصين، وقوة عاملة كبيرة، ومعدات متطورة، نفّذت دوبت مشاريع الهندسة والتوريد والتركيب والتشغيل، ومهام متنوعة تشمل تصنيع الأنابيب والهياكل المعدنية وتركيبها، وأوعية الضغط والخزانات، والأعمال الكهربائية وأعمال أجهزة القياس والتحكم، وعَمرات الصمامات.",
+        "وتدعم أعمالها الميدانية ورشُ تصنيع وورش متخصصة وساحات في المنطقة الصناعية، والمنطقة الصناعية الجديدة بالدوحة، ورأس لفان، ودخان، والخور، والكرعانة. كما حصل نظامها المتكامل لإدارة الجودة والصحة والسلامة والبيئة على شهادات ISO 9001 وISO 14001 وISO 45001 من LRQA.",
       ],
     },
     services: {
@@ -201,19 +201,19 @@ export const companies: Company[] = byFounding([
         "Plant & equipment hire with operators",
       ],
       ar: [
-        "مشاريع الهندسة والتوريد والإنشاء والتشغيل، من الترسية حتى التسليم النهائي",
+        "مشاريع الهندسة والتوريد والتركيب والتشغيل، من الترسية حتى التسليم النهائي",
         "عمليات الإيقاف والصيانة الشاملة في البر والبحر",
         "توريد الموارد والمواد بموجب عقود إطارية",
-        "توفير القوى العاملة الفنية، مؤقتة أو دائمة",
+        "توفير القوى العاملة الفنية بعقود مؤقتة أو دائمة",
         "الإنشاءات: الهياكل والأنابيب والأوعية والوحدات المجمّعة والخزانات",
-        "ورش التصنيع والصمامات والكهرباء والأجهزة الدقيقة والتشغيل الآلي",
-        "تأجير المعدات والآليات مع المشغّلين",
+        "ورش التصنيع والصمامات والكهرباء وأجهزة القياس والتحكم والخراطة",
+        "تأجير المعدات والآليات مع مشغّليها",
       ],
     },
     highlights: [
       { value: "1981", label: { en: "Established", ar: "سنة التأسيس" } },
       { value: "25+", label: { en: "Years of shutdowns and turnarounds", ar: "عامًا من عمليات الإيقاف والصيانة الشاملة" } },
-      { value: "80+", label: { en: "Certified welding procedures", ar: "إجراء لحام معتمد" } },
+      { value: "80+", label: { en: "Certified welding procedures", ar: "إجراء لحام معتمدًا" } },
       { value: "1,500 t", label: { en: "Skid and pipe-rack capacity", ar: "سعة تصنيع الوحدات المجمّعة وحوامل الأنابيب" } },
     ],
     facilities: {
@@ -244,12 +244,12 @@ export const companies: Company[] = byFounding([
         "EPIC for Dukhan Production Facilities Upgrade (DPFU) Phase 1A, Package 2",
       ],
       ar: [
-        "مشروع ربط آبار غاز الخف الجديدة وآبار إعادة تدوير غطاء الغاز العربي (د)، دخان",
-        "مشروع غلاية بخار جديدة ومحطة مياه منزوعة المعادن ومرافق مرتبطة بها، مصفاة قطر للبترول، مسيعيد",
-        "فحص وصيانة المعدات واستبدال المبادلات الحرارية في الوحدة 17 (استخلاص الكبريت)، 2021",
+        "مشروع ربط آبار غاز الخف الجديدة وآبار إعادة تدوير القبة الغازية في مكمن عرب-د، دخان",
+        "مشروع إنشاء غلاية بخار جديدة متوسطة الضغط ومحطة مياه منزوعة المعادن والمرافق المرتبطة بهما، مصفاة قطر للبترول، مسيعيد",
+        "فحص المعدات وصيانتها واستبدال المبادلات الحرارية في الوحدة 17 (استخلاص الكبريت) ضمن الصيانة الشاملة لعام 2021",
         "مشروع استبدال مبادلات مياه التبريد العذبة، قطر غاز 2",
-        "خدمات إنشاءات متكاملة وتوفير قوى عاملة",
-        "مشروع تطوير مرافق الإنتاج في دخان، المرحلة 1أ، الحزمة 2",
+        "خدمات إنشاءات متكاملة وقوى عاملة لصالح ISND",
+        "مشروع تطوير مرافق الإنتاج في دخان (DPFU)، المرحلة 1أ، الحزمة 2",
       ],
     },
     logo: "/brand/dopet.png",
@@ -275,14 +275,14 @@ export const companies: Company[] = byFounding([
     parent: "dopet",
     name: { en: "DOPET Sales & Technologies", ar: "دوبت للمبيعات والتكنولوجيا" },
     short: { en: "DOPET S&T", ar: "دوبت للمبيعات" },
-    legal: { en: "DOPET Sales & Technologies W.L.L.", ar: "دوبيت للمبيعات والتكنولوجيا ذ.م.م" },
+    legal: { en: "DOPET Sales & Technologies W.L.L.", ar: "شركة دوبت للمبيعات والتكنولوجيا ذ.م.م" },
     tagline: {
       en: "Engineered equipment and technology from the world's leading oilfield suppliers.",
-      ar: "معدات هندسية وتقنيات من كبرى الشركات العالمية لمعدات حقول النفط.",
+      ar: "معدات وتقنيات هندسية من كبرى الشركات العالمية الموردة لحقول النفط.",
     },
     summary: {
       en: "DOPET Sales & Technologies represents some of the world's most respected oilfield equipment and service suppliers in Qatar, from Emerson and Cameron to Aggreko and Hydratight. It began as DOPET's Sales & Technology Division in June 2000 and became a company in its own right in 2019.",
-      ar: "تمثّل دوبت للمبيعات والتكنولوجيا في قطر نخبة من أبرز الشركات العالمية لمعدات وخدمات حقول النفط، من إيمرسون وكاميرون إلى أغريكو وهايدراتايت. وقد بدأت قسمًا للمبيعات والتكنولوجيا في دوبت في يونيو 2000، ثم أصبحت شركة مستقلة عام 2019.",
+      ar: "تمثّل دوبت للمبيعات والتكنولوجيا في قطر نخبة من أبرز الشركات العالمية الموردة لمعدات حقول النفط وخدماتها، من إيمرسون وكاميرون إلى أغريكو وهايدراتايت. وقد بدأت قسمًا للمبيعات والتكنولوجيا ضمن دوبت في يونيو 2000، ثم أصبحت شركة مستقلة عام 2019.",
     },
     about: {
       en: [
@@ -290,8 +290,8 @@ export const companies: Company[] = byFounding([
         "More than 30 professionals manage its accounts, supplying spares and services to large EPIC customers. Its stance is that of a business partner rather than an agent, providing services with integrity, quality and reliability, with a focus on advanced technologies, engineered solutions and specialised equipment.",
       ],
       ar: [
-        "تأسس القسم في يونيو 2000 لتوفير معدات وخدمات عالية الجودة لقطاعات الكيماويات والنفط والغاز والكهرباء والمياه في قطر. وفي عام 2019 أصبح شركة دوبت للمبيعات والتكنولوجيا ذ.م.م، إحدى الشركات الأربع المملوكة بالكامل للمجموعة، وتعمل جنبًا إلى جنب مع دوبت.",
-        "يدير حساباتها أكثر من 30 متخصصًا، يورّدون قطع الغيار والخدمات لكبار عملاء مشاريع الهندسة والتوريد والإنشاء. وهي لا تعمل وكيلًا فحسب، بل شريك أعمال يقدّم خدماته بنزاهة وجودة وموثوقية، مع تركيز على التقنيات المتقدمة والحلول الهندسية والمعدات المتخصصة.",
+        "تأسس القسم في يونيو 2000 لتوفير معدات وخدمات عالية الجودة لقطاعات الكيماويات والنفط والغاز والكهرباء والمياه في قطر. وفي عام 2019 تحوّل إلى شركة دوبت للمبيعات والتكنولوجيا ذ.م.م، إحدى الشركات الأربع المملوكة بالكامل للمجموعة، والتي تعمل جنبًا إلى جنب مع دوبت.",
+        "يتولى إدارة حسابات عملائها أكثر من 30 متخصصًا، يوفّرون قطع الغيار والخدمات لكبار العملاء في مشاريع الهندسة والتوريد والتركيب والتشغيل. ولا يقتصر دورها على الوكالة، بل تعمل شريكًا للأعمال يقدّم خدماته بنزاهة وجودة وموثوقية، مع التركيز على التقنيات المتقدمة والحلول الهندسية والمعدات المتخصصة.",
       ],
     },
     services: {
@@ -307,11 +307,11 @@ export const companies: Company[] = byFounding([
         "Specialised cables, pipes & materials",
       ],
       ar: [
-        "الصمامات وأجهزة الإرسال ووحدات القياس وقياس التدفق",
-        "أجهزة التحليل والأجهزة التحليلية وأنظمة التحكم",
+        "الصمامات وأجهزة الإرسال ووحدات القياس ومعدات قياس التدفق",
+        "أجهزة التحليل ومعدات القياس التحليلي وأنظمة التحكم",
         "رؤوس الآبار وأشجار الإنتاج وصمامات الخنق والصمامات الكروية",
         "المولدات والمحولات وأحمال الاختبار",
-        "شد البراغي وعزم الربط والتشغيل الآلي في الموقع",
+        "شدّ البراغي وضبط عزم الربط والخراطة في الموقع",
         "حاويات العمل الساخن للمناطق الخطرة",
         "أنظمة البخار والمضخات والمبادلات الحرارية",
         "معالجة المياه والتناضح العكسي",
@@ -321,7 +321,7 @@ export const companies: Company[] = byFounding([
     highlights: [
       { value: "2000", label: { en: "Sales & Technology Division formed", ar: "تأسيس قسم المبيعات والتكنولوجيا" } },
       { value: "2019", label: { en: "Established as a company", ar: "التأسيس كشركة مستقلة" } },
-      { value: "30+", label: { en: "Professionals managing accounts", ar: "متخصصًا يديرون الحسابات" } },
+      { value: "30+", label: { en: "Professionals managing accounts", ar: "متخصصًا يديرون حسابات العملاء" } },
     ],
     facilities: { en: [], ar: [] },
     logo: "/brand/dopet-st.png",
@@ -349,11 +349,11 @@ export const companies: Company[] = byFounding([
     legal: { en: "PEMCO Inspection Company W.L.L.", ar: "شركة بمكو لخدمات التفتيش ذ.م.م" },
     tagline: {
       en: "Independent inspection and testing that keeps critical assets safe.",
-      ar: "فحص واختبار مستقل يحافظ على سلامة الأصول الحيوية.",
+      ar: "فحص واختبار بصورة مستقلة للحفاظ على سلامة الأصول الحيوية.",
     },
     summary: {
       en: "Founded in 1987, PEMCO Inspection is a 100% Qatari company and one of the country's largest providers of non-destructive testing (NDT) and inspection, shutdown and turnaround support and technical manpower, with a long record of work for QatarEnergy and Qatar's industrial companies.",
-      ar: "تأسست بمكو للفحص عام 1987، وهي شركة قطرية بنسبة 100% ومن أكبر الشركات في الدولة في مجال الاختبارات غير الإتلافية والفحص، ودعم عمليات الإيقاف والصيانة الشاملة، وتوفير القوى العاملة الفنية، ولها سجل طويل من الأعمال لقطر للطاقة والشركات الصناعية في قطر.",
+      ar: "تأسست بمكو للفحص عام 1987، وهي شركة قطرية بالكامل، ومن كبرى الشركات في الدولة في مجالات الاختبارات غير الإتلافية والفحص، ودعم عمليات الإيقاف والصيانة الشاملة، وتوفير القوى العاملة الفنية، ولها سجل حافل في العمل لصالح قطر للطاقة والشركات الصناعية في قطر.",
     },
     about: {
       en: [
@@ -361,8 +361,8 @@ export const companies: Company[] = byFounding([
         "A fully equipped yard and maintenance facility keeps its equipment ready for deployment. Its people hold ASNT NDT Level III, CSWIP and AWS, SNT-TC-1A and ISO 9712 qualifications, and its radiation protection officers are MME-licensed.",
       ],
       ar: [
-        "بفريق متخصص من المهنيين وقوى عاملة قوية ومعدات حديثة، تنفّذ بمكو الاختبارات غير الإتلافية التقليدية والمتقدمة، وفحص اللحامات والمصانع والخزانات، وفحص الطلاءات والتآكل، وأعمال فحص السلامة بتقنية الحبال لقطاعات الطاقة، والبحرية والبحرية المغمورة، والكهرباء والمرافق، والمباني والبنية التحتية.",
-        "وتحافظ ساحة ومنشأة صيانة مجهزة بالكامل على جاهزية معداتها للعمل. ويحمل فريقها مؤهلات المستوى الثالث من ASNT وCSWIP وAWS وSNT-TC-1A وISO 9712، ومسؤولو الحماية من الإشعاع لديها مرخّصون (MME).",
+        "بفضل فريق متفانٍ من المتخصصين، وقوة عاملة كبيرة، ومعدات حديثة، تنفّذ بمكو الاختبارات غير الإتلافية التقليدية والمتقدمة، وفحص اللحامات والمصانع والخزانات، وفحص الطلاءات والتآكل، وأعمال فحص سلامة الأصول بتقنية الوصول بالحبال، لقطاعات الطاقة، والقطاع البحري والمنشآت البحرية، والكهرباء والمرافق، والمباني والبنية التحتية.",
+        "وتحافظ ساحة ومنشأة صيانة مجهزتان بالكامل على جاهزية معداتها للعمل. ويحمل فريقها مؤهلات المستوى الثالث في الاختبارات غير الإتلافية من ASNT، وشهادات CSWIP وAWS وSNT-TC-1A وISO 9712، كما يحمل مسؤولو الحماية من الإشعاع لديها تراخيص MME.",
       ],
     },
     services: {
@@ -379,16 +379,16 @@ export const companies: Company[] = byFounding([
         "Third-party inspectors & technical manpower",
       ],
       ar: [
-        "الاختبارات التقليدية: التصوير الإشعاعي والموجات فوق الصوتية والصبغ النافذ والجسيمات المغناطيسية واختبارا الصلادة والفريت",
+        "الاختبارات التقليدية: التصوير الإشعاعي، والموجات فوق الصوتية، والسوائل النافذة، والجسيمات المغناطيسية، واختبار الصلادة وقياس الفريت",
         "الاختبارات المتقدمة: التصوير الإشعاعي المحوسب والرقمي وPAUT وTOFD وFMC",
         "فحص الأنابيب: ECT وIRIS وRFET وMFL وNFT/NFA",
-        "مسح التآكل: LRUT وPEC والمسح الآلي وفحص أرضيات الخزانات بتقنية MFL",
+        "الكشف عن التآكل: LRUT وPEC ورسم خرائط التآكل بالروبوت وفحص أرضيات الخزانات بتقنية MFL",
         "فحص اللحامات والمصانع والخزانات والمعدات",
         "فحص الطلاءات والتآكل في المواقع البحرية",
         "تحديد هوية المواد (PMI) والمعالجة الحرارية بعد اللحام",
-        "الوصول بالحبال ودخول الأماكن المحصورة وفحص السلامة",
+        "الوصول بالحبال، ودخول الأماكن المحصورة، وفحص سلامة الأصول",
         "الاختبارات المخبرية وفحص خطوط الأنابيب بالكاميرات",
-        "مفتشو الطرف الثالث والقوى العاملة الفنية",
+        "مفتشون مستقلون (طرف ثالث) وقوى عاملة فنية",
       ],
     },
     highlights: [
@@ -399,7 +399,7 @@ export const companies: Company[] = byFounding([
     ],
     facilities: {
       en: ["Fully equipped yard and equipment maintenance facility, Qatar"],
-      ar: ["ساحة ومنشأة صيانة معدات مجهزة بالكامل، قطر"],
+      ar: ["ساحة ومنشأة لصيانة المعدات مجهزتان بالكامل، قطر"],
     },
     logo: "/brand/pemco.png",
     logoBg: "#FFFFFF",
@@ -426,7 +426,7 @@ export const companyById = (id: string) => companies.find((c) => c.id === id);
 
 export const vision: L10n = {
   en: "To be the preferred partner of choice to our customers and employees, striving to deliver world-class products and solutions while maximising stakeholders' value.",
-  ar: "أن نكون الشريك المفضّل لعملائنا وموظفينا، ساعين إلى تقديم منتجات وحلول عالمية المستوى، مع تعظيم القيمة لجميع أصحاب المصلحة.",
+  ar: "أن نكون الشريك المفضّل لدى عملائنا وموظفينا، وأن نقدّم منتجات وحلولًا عالمية المستوى تعظّم القيمة لجميع أصحاب المصلحة.",
 };
 
 export const mission: L10n<string[]> = {
@@ -466,7 +466,7 @@ export const values: { title: L10n; body: L10n }[] = [
     title: { en: "Take Action & Be Responsible", ar: "المبادرة وتحمّل المسؤولية" },
     body: {
       en: "We encourage proactivity, flexibility and innovation, take ownership of our commitments and do business safely and ethically — respecting the environment and the communities where we work.",
-      ar: "نشجّع روح المبادرة والمرونة والابتكار، ونتحمّل مسؤولية التزاماتنا، ونمارس أعمالنا بأمان وأخلاقية، مع احترام البيئة والمجتمعات التي نعمل فيها.",
+      ar: "نشجّع روح المبادرة والمرونة والابتكار، ونتحمّل مسؤولية التزاماتنا، ونمارس أعمالنا بأمان ووفق المبادئ الأخلاقية، مع احترام البيئة والمجتمعات التي نعمل فيها.",
     },
   },
   {
@@ -499,7 +499,7 @@ export const milestones: { year: string; title: L10n; body: L10n; listing?: bool
     title: { en: "The beginning", ar: "البداية" },
     body: {
       en: "Al-Ahed Trading & Contracting begins supplying Qatar's oil and gas industry with equipment from international manufacturers.",
-      ar: "انطلاق العهد للتجارة والمقاولات في توريد معدات الشركات العالمية لقطاع النفط والغاز في قطر.",
+      ar: "بدء العهد للتجارة والمقاولات توريد معدات الشركات العالمية المصنّعة إلى قطاع النفط والغاز في قطر.",
     },
   },
   {
@@ -507,7 +507,7 @@ export const milestones: { year: string; title: L10n; body: L10n; listing?: bool
     title: { en: "DOPET is founded", ar: "تأسيس دوبت" },
     body: {
       en: "Doha Petroleum Construction Co. (DOPET) is established, adding EPIC, construction and maintenance capability.",
-      ar: "تأسيس شركة الدوحة للإنشاءات البترولية (دوبت) لتضيف قدرات الهندسة والتوريد والإنشاء والصيانة.",
+      ar: "تأسيس شركة الدوحة للإنشاءات البترولية (دوبت)، لتضيف إلى المجموعة قدرات تنفيذ مشاريع الهندسة والتوريد والتركيب والتشغيل، وأعمال الإنشاء والصيانة.",
     },
   },
   {
@@ -523,7 +523,7 @@ export const milestones: { year: string; title: L10n; body: L10n; listing?: bool
     title: { en: "Sales & Technology", ar: "المبيعات والتكنولوجيا" },
     body: {
       en: "DOPET forms its Sales & Technology Division in June to represent leading oilfield equipment suppliers in Qatar.",
-      ar: "تأسيس قسم المبيعات والتكنولوجيا في دوبت في يونيو لتمثيل كبرى الشركات العالمية لمعدات حقول النفط في قطر.",
+      ar: "إنشاء قسم المبيعات والتكنولوجيا في دوبت في يونيو، لتمثيل كبرى الشركات العالمية الموردة لمعدات حقول النفط في قطر.",
     },
   },
   {
@@ -531,7 +531,7 @@ export const milestones: { year: string; title: L10n; body: L10n; listing?: bool
     title: { en: "Al-Ahed Holding", ar: "العهد القابضة" },
     body: {
       en: "Al-Ahed Holding is established as the parent company, owning its subsidiaries outright and setting their long-term direction.",
-      ar: "تأسيس العهد القابضة شركةً أمًّا تملك شركاتها التابعة بالكامل وترسم توجهها الاستراتيجي طويل الأمد.",
+      ar: "تأسيس العهد القابضة شركةً أمًّا تملك شركاتها التابعة بالكامل وترسم توجهاتها الاستراتيجية بعيدة المدى.",
     },
   },
   {
@@ -547,7 +547,7 @@ export const milestones: { year: string; title: L10n; body: L10n; listing?: bool
     title: { en: "Safety recognised", ar: "تقدير في السلامة" },
     body: {
       en: "DOPET takes first place in QatarEnergy's 2022 Health, Environment & Safety Scorecard.",
-      ar: "حصول دوبت على المركز الأول في بطاقة أداء الصحة والسلامة والبيئة لعام 2022 من قطر للطاقة.",
+      ar: "حلول دوبت في المركز الأول ضمن بطاقة أداء الصحة والسلامة والبيئة لعام 2022 الصادرة عن قطر للطاقة.",
     },
   },
   {
@@ -555,7 +555,7 @@ export const milestones: { year: string; title: L10n; body: L10n; listing?: bool
     title: { en: "Recognised by partners", ar: "تقدير الشركاء" },
     body: {
       en: "Al-Ahed T&C receives two Channel Partner of the Year awards from Celeros Flow Technology.",
-      ar: "حصول العهد للتجارة والمقاولات على جائزتي شريك القناة للعام من سيليروس فلو تكنولوجي.",
+      ar: "فوز العهد للتجارة والمقاولات بجائزتين ضمن جوائز «أفضل شريك توزيع للعام» من سيليروس فلو تكنولوجي.",
     },
   },
   {
@@ -580,10 +580,10 @@ export const capabilities: { id: string; title: L10n; body: L10n; company: Compa
   },
   {
     id: "epic",
-    title: { en: "EPIC projects", ar: "مشاريع الهندسة والتوريد والإنشاء" },
+    title: { en: "EPIC projects", ar: "مشاريع الهندسة والتوريد والتركيب والتشغيل" },
     body: {
       en: "Engineering, procurement, installation and commissioning for onshore and offshore facilities.",
-      ar: "الهندسة والتوريد والتركيب والتشغيل للمنشآت في البر والبحر.",
+      ar: "تنفيذ متكامل للمنشآت البرية والبحرية، من الأعمال الهندسية والتوريد حتى التركيب والتشغيل.",
     },
     company: "dopet",
   },
@@ -592,7 +592,7 @@ export const capabilities: { id: string; title: L10n; body: L10n; company: Compa
     title: { en: "Shutdowns & turnarounds", ar: "عمليات الإيقاف والصيانة الشاملة" },
     body: {
       en: "Planned maintenance campaigns delivered safely and on schedule.",
-      ar: "حملات صيانة مخططة تُنفّذ بأمان وفي الوقت المحدد.",
+      ar: "برامج صيانة مخطط لها تُنفَّذ بأمان وفي موعدها.",
     },
     company: "dopet",
   },
@@ -601,7 +601,7 @@ export const capabilities: { id: string; title: L10n; body: L10n; company: Compa
     title: { en: "Service & repair", ar: "الخدمة والإصلاح" },
     body: {
       en: "Certified service centres for seals, pumps and rotating equipment.",
-      ar: "مراكز خدمة معتمدة لموانع التسرب والمضخات ومعدات الدوران.",
+      ar: "مراكز خدمة معتمدة لموانع التسرب والمضخات والمعدات الدوّارة.",
     },
     company: "aatc",
   },
@@ -619,7 +619,7 @@ export const capabilities: { id: string; title: L10n; body: L10n; company: Compa
     title: { en: "Engineered equipment", ar: "المعدات الهندسية" },
     body: {
       en: "Valves, metering, wellhead, power and specialised equipment from leading oilfield suppliers.",
-      ar: "صمامات ووحدات قياس ومعدات رؤوس آبار وطاقة ومعدات متخصصة من كبرى شركات حقول النفط.",
+      ar: "صمامات ووحدات قياس ومعدات لرؤوس الآبار والطاقة ومعدات متخصصة من كبرى الشركات العالمية الموردة لحقول النفط.",
     },
     company: "dst",
   },
@@ -628,7 +628,7 @@ export const capabilities: { id: string; title: L10n; body: L10n; company: Compa
     title: { en: "Inspection & NDT", ar: "الفحص والاختبارات غير الإتلافية" },
     body: {
       en: "Independent inspection and testing that protects asset integrity.",
-      ar: "فحص واختبار مستقل يحمي سلامة الأصول.",
+      ar: "خدمات فحص واختبار مستقلة تحمي سلامة الأصول.",
     },
     company: "pemco",
   },
@@ -640,7 +640,7 @@ export const sectors: L10n[] = [
   { en: "Petrochemicals", ar: "البتروكيماويات" },
   { en: "Refining", ar: "التكرير" },
   { en: "Power & utilities", ar: "الكهرباء والمرافق" },
-  { en: "Marine & offshore", ar: "العمليات البحرية" },
+  { en: "Marine & offshore", ar: "القطاع البحري والمنشآت البحرية" },
   { en: "Building & infrastructure", ar: "المباني والبنية التحتية" },
 ];
 
@@ -678,7 +678,7 @@ export const figures = [
   { value: 1975, suffix: "", label: { en: "Year established", ar: "سنة التأسيس" } as L10n, format: "year" as const },
   { value: 4, suffix: "", label: { en: "Operating companies", ar: "شركات تابعة" } as L10n },
   { value: 50, suffix: "+", label: { en: "International brands represented", ar: "علامة تجارية عالمية نمثّلها" } as L10n },
-  { value: 95, suffix: "%", label: { en: "On-time in-full delivery", ar: "تسليم في الوقت وبالكامل" } as L10n },
+  { value: 95, suffix: "%", label: { en: "On-time in-full delivery", ar: "التسليم في الموعد وبالكامل" } as L10n },
   { value: 1, prefix: "<", suffix: "", label: { en: "Accident frequency rate", ar: "معدل تكرار الحوادث" } as L10n },
   { value: 14001, prefix: "ISO ", suffix: "", label: { en: "Certified industrial sites", ar: "مواقع صناعية معتمدة" } as L10n, format: "year" as const },
 ];
@@ -690,7 +690,7 @@ export const governancePrinciples: L10n[] = [
   { en: "Solid principles for related-party dealings", ar: "مبادئ راسخة للتعامل مع الأطراف ذات العلاقة" },
   { en: "Risk assessment", ar: "تقييم المخاطر" },
   { en: "Auditing & accounting standards", ar: "معايير التدقيق والمحاسبة" },
-  { en: "Protection of minority rights", ar: "حماية حقوق الأقلية" },
+  { en: "Protection of minority rights", ar: "حماية حقوق مساهمي الأقلية" },
   { en: "Compliance", ar: "الامتثال" },
 ];
 

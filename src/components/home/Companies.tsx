@@ -8,7 +8,10 @@ import { profileOf } from "@/content/profiles";
 import { companies } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 import { href } from "@/i18n/dictionary";
+import { arCount } from "@/lib/format";
 import { cn } from "@/lib/utils";
+
+const OTHER_BRANDS = { one: "علامة أخرى", two: "علامتان أخريان", plural: "علامات أخرى", acc: "علامة أخرى", sing: "علامة أخرى" };
 
 export function Companies({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
@@ -38,7 +41,7 @@ export function Companies({ locale }: { locale: Locale }) {
           </h2>
           <p className="text-pretty text-[1.05rem] leading-relaxed text-haze lg:col-span-6 lg:ps-10">
             {ar
-              ? "لكل شركة تخصصها الخاص. ومعًا تخدم الأصل طوال عمره: من المعدات التي يُبنى بها، إلى الأعمال التي تُنشئه وتصونه، وصولًا إلى الفحص الذي يضمن سلامته."
+              ? "لكل شركة تخصصها، وتغطي الشركات معًا دورة حياة المنشأة كاملة: من المعدات التي تدخل في بنائها، إلى أعمال إنشائها وصيانتها، وصولًا إلى الفحص الذي يضمن سلامتها."
               : "Each company is a specialist in its own field. Together they serve an asset for its whole life: the equipment that goes into it, the work that builds and maintains it, and the inspection that keeps it safe."}
           </p>
         </div>
@@ -138,7 +141,7 @@ export function Companies({ locale }: { locale: Locale }) {
                       <p className="text-[0.88rem] font-medium text-ink">{ar ? "علامات تجارية نمثّلها" : "Brands we represent"}</p>
                       <p className="mt-2 text-[0.92rem] leading-relaxed text-ink/75">
                         {principals.slice(0, 6).join(ar ? "، " : ", ")}
-                        {principals.length > 6 && (ar ? ` و${principals.length - 6} شركات أخرى` : `, and ${principals.length - 6} more`)}
+                        {principals.length > 6 && (ar ? ` و${arCount(principals.length - 6, OTHER_BRANDS)}` : `, and ${principals.length - 6} more`)}
                       </p>
                     </div>
                   )}
@@ -158,7 +161,7 @@ export function Companies({ locale }: { locale: Locale }) {
 
                   {!principals.length && !projects.length && (
                     <div className="mt-6 border-t border-ink/10 pt-6">
-                      <p className="text-[0.88rem] font-medium text-ink">{ar ? "الموقع" : "Based in"}</p>
+                      <p className="text-[0.88rem] font-medium text-ink">{ar ? "المواقع" : "Based in"}</p>
                       <p className="mt-2 text-[0.92rem] text-ink/75">{c.facilities[locale].join(ar ? "، " : ", ")}</p>
                     </div>
                   )}

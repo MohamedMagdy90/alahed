@@ -74,7 +74,7 @@ export default async function CompanyPage({ params }: P) {
         id: s.id,
         name: s.name[locale].split(/ — | – /)[0],
         details: details.length ? details : s.id === homeId ? [c.contact.address[locale]] : [],
-        distance: s.id === homeId ? (ar ? "المكتب الرئيسي" : "Head office") : ar ? `${dist} كم من المكتب الرئيسي` : `${dist} km from the head office`,
+        distance: s.id === homeId ? (ar ? "المكتب الرئيسي" : "Head office") : ar ? `على بعد ${dist} كم من المكتب الرئيسي` : `${dist} km from the head office`,
         short: s.id === homeId ? (ar ? "المكتب الرئيسي" : "Head office") : ar ? `${dist} كم` : `${dist} km`,
         coords: `${siteGeo[s.id].lat.toFixed(2)}° N  ${siteGeo[s.id].lon.toFixed(2)}° E`,
         km: s.id === homeId ? -1 : dist,
@@ -184,7 +184,7 @@ export default async function CompanyPage({ params }: P) {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <p className="eyebrow text-leaf-300">{ar ? "حضورنا في قطر" : "On the ground in Qatar"}</p>
-              <h2 className="mt-4 text-balance font-display text-display-lg font-normal">{ar ? `أين تعمل ${c.short[locale]}` : `Where ${c.short[locale]} works`}</h2>
+              <h2 className="mt-4 text-balance font-display text-display-lg font-normal">{ar ? `مواقع ${c.short[locale]} في قطر` : `Where ${c.short[locale]} works`}</h2>
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
               <DohaTime ar={ar} />

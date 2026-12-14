@@ -8,6 +8,7 @@ import type { Profile, ProjectRow, ProjectTable } from "@/content/profiles";
 import type { Company } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 import { href } from "@/i18n/dictionary";
+import { arCount, arNoun } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DomainShow } from "./DomainShow";
 import { Explorer } from "./Explorer";
@@ -24,6 +25,9 @@ import { Register } from "./Register";
 type Base = { c: Company; p: Profile; locale: Locale };
 const fmt = (n: number, locale: Locale) => n.toLocaleString(locale === "ar" ? "ar-QA" : "en-US", { numberingSystem: "latn" } as Intl.NumberFormatOptions);
 const pad = (n: number) => String(n).padStart(2, "0");
+const YARDS = { one: "ساحة واحدة", two: "ساحتان", plural: "ساحات", acc: "ساحة", sing: "ساحة" };
+const PEOPLE = { one: "فرد واحد", two: "فردان", plural: "أفراد", acc: "فردًا", sing: "فرد" };
+const CLIENTS = { one: "عميل واحد", two: "عميلان", plural: "عملاء", acc: "عميلًا", sing: "عميل" };
 const ltr: CSSProperties = { unicodeBidi: "isolate" };
 
 /** "1,152 m²" → large number with a small unit beside it; values without a leading number render as they are. */
@@ -231,7 +235,7 @@ export function AfterSales({ c, p, locale }: Base) {
           <div className="container">
             <div className="max-w-3xl">
               <p className="eyebrow text-leaf-700">{ar ? "مراكز الخدمة" : "Service centres"}</p>
-              <h2 className="mt-4 text-balance font-display text-display-lg font-normal text-ink">{ar ? "خدمة ما بعد البيع داخل قطر، لا خارجها." : "After-sales service in Qatar, not overseas."}</h2>
+              <h2 className="mt-4 text-balance font-display text-display-lg font-normal text-ink">{ar ? "خدمات ما بعد البيع داخل قطر، لا خارجها." : "After-sales service in Qatar, not overseas."}</h2>
             </div>
             <ol className="mt-16 grid gap-x-12 gap-y-16 md:mt-20 md:grid-cols-3">
               {p.serviceCentres.map((s, i) => (
@@ -331,7 +335,7 @@ export function Facilities({ c, p, locale }: Base) {
   return (
     <section className="overflow-hidden bg-pearl-50 py-24 md:py-32">
       <div className="container">
-        <SectionHeading eyebrow={p.facilities.title[locale]} title={ar ? "ورشنا الخاصة تدعم كل موقع عمل." : "Our own shops support every site."} intro={p.facilities.intro[locale]} />
+        <SectionHeading eyebrow={p.facilities.title[locale]} title={ar ? "ورشنا الخاصة سندٌ لكل موقع عمل." : "Our own shops support every site."} intro={p.facilities.intro[locale]} />
         <div className="mt-14 md:mt-16">
           <Rail label={p.facilities.title[locale]} prevLabel={ar ? "السابق" : "Previous"} nextLabel={ar ? "التالي" : "Next"}>
             {p.facilities.items.map((f, i) => (
@@ -379,7 +383,7 @@ export function Facilities({ c, p, locale }: Base) {
                       <span className="num">{fmt(yardTotal, locale)}</span> <span className="text-[0.38em] tracking-normal text-haze">{ar ? "م²" : "m²"}</span>
                     </p>
                   </div>
-                  <p className="text-[0.95rem] text-haze">{ar ? `${yards.length} ساحات في أنحاء قطر` : `${yards.length} yards across Qatar`}</p>
+                  <p className="text-[0.95rem] text-haze">{ar ? `${arCount(yards.length, YARDS)} في أنحاء قطر` : `${yards.length} yards across Qatar`}</p>
                 </div>
                 <ul className="mt-8 space-y-5">
                   {yards.map((y, i) => (
@@ -401,7 +405,7 @@ export function Facilities({ c, p, locale }: Base) {
                 <div className="border-b border-ink/10 pb-7">
                   <p className="eyebrow text-leaf-700">{ar ? "مساكن العاملين" : "Accommodation camps"}</p>
                   <p className="mt-4 font-display text-[clamp(2.8rem,5.2vw,4.6rem)] leading-none tracking-[-0.035em] text-ink">
-                    <span className="num">{fmt(campTotal, locale)}</span> <span className="text-[0.38em] tracking-normal text-haze">{ar ? "فرد" : "people"}</span>
+                    <span className="num">{fmt(campTotal, locale)}</span> <span className="text-[0.38em] tracking-normal text-haze">{ar ? arNoun(campTotal, PEOPLE) : "people"}</span>
                   </p>
                 </div>
                 <ul className="mt-3">
@@ -616,7 +620,7 @@ export function Projects({ c, p, locale }: Base) {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow text-leaf-700">{ar ? "المشاريع" : "Projects"}</p>
-            <h2 className="mt-4 text-balance font-display text-display-lg font-normal text-ink">{ar ? "خبرة مثبتة في مواقع الطاقة الرئيسية في قطر." : "Proven delivery at Qatar's key energy sites."}</h2>
+            <h2 className="mt-4 text-balance font-display text-display-lg font-normal text-ink">{ar ? "سجل حافل في أهم مواقع الطاقة في قطر." : "Proven delivery at Qatar's key energy sites."}</h2>
           </div>
           {p.projectTables && (
             <p className="hidden items-center gap-3 text-[0.9rem] text-haze lg:col-span-5 lg:flex lg:justify-end">
@@ -676,8 +680,8 @@ export function Clients({ c, p, locale }: Base) {
       <div className="container grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <p className="eyebrow text-leaf-700">{ar ? "عملاؤنا" : "Clients"}</p>
-          <h2 className="mt-4 text-balance font-display text-display-md font-normal text-ink">{ar ? `شركاء ${c.short[locale]} في قطاع الطاقة.` : `Who ${c.short[locale]} works for.`}</h2>
-          <p className="mt-5 text-[0.95rem] text-haze">{ar ? `${p.clients.length} عميلًا` : `${p.clients.length} clients`}</p>
+          <h2 className="mt-4 text-balance font-display text-display-md font-normal text-ink">{ar ? `عملاء ${c.short[locale]} في قطاع الطاقة.` : `Who ${c.short[locale]} works for.`}</h2>
+          <p className="mt-5 text-[0.95rem] text-haze">{ar ? arCount(p.clients.length, CLIENTS) : `${p.clients.length} clients`}</p>
         </div>
         <Reveal className="lg:col-span-8">
           <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-2 md:gap-x-5" style={{ "--a": c.accent } as CSSProperties}>

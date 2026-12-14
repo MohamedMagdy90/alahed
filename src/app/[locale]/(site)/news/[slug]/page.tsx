@@ -12,11 +12,14 @@ import { type Locale, formatDate, isLocale, pick } from "@/i18n/config";
 import { href } from "@/i18n/dictionary";
 
 import { getPostBySlug, getRelatedPosts } from "@/lib/queries";
+import { arCount } from "@/lib/format";
 import { cleanHtml, readingMinutes } from "@/lib/sanitize";
 
 type P = { params: Promise<{ locale: string; slug: string }> };
 
 // Cached on first visit, never rendered at build time (see app/[locale]/layout.tsx).
+const MINUTES = { one: "دقيقة واحدة", two: "دقيقتان", plural: "دقائق", acc: "دقيقة", sing: "دقيقة" };
+
 export function generateStaticParams() {
   return [];
 }
@@ -97,7 +100,7 @@ export default async function ArticlePage({ params }: P) {
               </time>
               <span aria-hidden className="text-white/30">·</span>
               <span className="num">
-                {readingMinutes(body)} {ar ? "دقائق قراءة" : "min read"}
+                {ar ? `مدة القراءة: ${arCount(readingMinutes(body), MINUTES)}` : `${readingMinutes(body)} min read`}
               </span>
             </div>
             <h1 className="mt-8 text-balance font-display text-[clamp(2.1rem,4.4vw,4rem)] font-normal leading-[1.06] tracking-[-0.03em]">{title}</h1>

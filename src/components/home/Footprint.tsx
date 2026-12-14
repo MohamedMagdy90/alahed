@@ -183,7 +183,7 @@ export function Footprint({ locale }: { locale: Locale }) {
 
   const dist = useMemo(() => Object.fromEntries(sites.map((s) => [s.id, Math.round(km(siteGeo[HQ], siteGeo[s.id]))])), []);
   const distLabel = (id: string) =>
-    id === HQ ? (ar ? "المقر الرئيسي للمجموعة" : "Group headquarters") : ar ? `${dist[id]} كم من المقر الرئيسي` : `${dist[id]} km from Group HQ`;
+    id === HQ ? (ar ? "المقر الرئيسي للمجموعة" : "Group headquarters") : ar ? `على بعد ${dist[id]} كم من المقر الرئيسي` : `${dist[id]} km from Group HQ`;
 
   const curWx = wx?.[cur.id] ?? null;
 
@@ -197,7 +197,7 @@ export function Footprint({ locale }: { locale: Locale }) {
             <h2 className="mt-4 text-balance font-display text-display-lg font-normal">{ar ? "أين نعمل" : "Where we work"}</h2>
             <p className="mt-6 max-w-xl text-pretty text-[1.05rem] leading-relaxed text-white/65">
               {ar
-                ? "مقرنا في الدوحة، ومراكز الخدمة والمرافق والفرق الميدانية في المدن الصناعية وحقول الإنتاج."
+                ? "يقع مقرنا الرئيسي في الدوحة، وتنتشر مراكز الخدمة والمرافق والفرق الميدانية في المدن الصناعية وحقول الإنتاج."
                 : "Headquartered in Doha, with service centres, facilities and site teams in the industrial cities and production fields."}
             </p>
           </div>
@@ -349,7 +349,7 @@ export function Footprint({ locale }: { locale: Locale }) {
             <a href="https://www.met.no/en" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:text-white/60">
               MET Norway
             </a>
-            {ar ? "، تُحدَّث كل 30 دقيقة. المسافات خطوط مستقيمة من المقر الرئيسي." : ", refreshed every 30 minutes. Distances are straight-line from Group HQ."}
+            {ar ? "، وتُحدَّث كل 30 دقيقة. وتُحسب المسافات بخط مستقيم من المقر الرئيسي." : ", refreshed every 30 minutes. Distances are straight-line from Group HQ."}
           </p>
         )}
       </div>

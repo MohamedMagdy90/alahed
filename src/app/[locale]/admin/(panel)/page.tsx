@@ -146,7 +146,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
         <Card
           className="xl:col-span-5"
           title={d.nav.inbox}
-          description={unread ? t(`${unread} unread`, `${unread} غير مقروءة`) : t("You're all caught up.", "لا توجد رسائل جديدة.")}
+          description={unread ? t(`${unread} unread`, `رسائل غير مقروءة: ${unread}`) : t("You're all caught up.", "لا توجد رسائل جديدة.")}
           actions={
             <ALink href={`${base}/inbox`} variant="ghost" size="sm">
               {t("Open inbox", "فتح الوارد")}
@@ -210,7 +210,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
                       <div className="mb-1.5 flex items-baseline justify-between text-[0.82rem]">
                         <span className="text-ink group-hover:underline group-hover:underline-offset-4">{c.label}</span>
                         <span className="num text-haze">
-                          {c.missing > 0 ? t(`${c.missing} missing`, `${c.missing} ناقصة`) : t("Complete", "مكتمل")} · {pct}%
+                          {c.missing > 0 ? t(`${c.missing} missing`, `ينقصها: ${c.missing}`) : t("Complete", "مكتمل")} · {pct}%
                         </span>
                       </div>
                       <div className="h-1 overflow-hidden rounded-full bg-ink/[0.07]">
@@ -236,7 +236,7 @@ export default async function Dashboard({ params }: { params: Promise<{ locale: 
                   {share.visible ? t("Shown on the website", "ظاهرة على الموقع") : t("Hidden from the website", "مخفية عن الموقع")}
                 </p>
                 <p className="mt-1 text-[0.78rem] text-white/50">
-                  {docs} {t("published documents", "وثيقة منشورة")} · {people} {t("active profiles", "ملف نشط")}
+                  {locale === "ar" ? `الوثائق المنشورة: ${docs} · الملفات الظاهرة: ${people}` : `${docs} published documents · ${people} active profiles`}
                 </p>
               </div>
               <TrendingUp className="h-5 w-5 text-leaf-300" strokeWidth={1.5} />

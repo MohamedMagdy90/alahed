@@ -6,6 +6,7 @@ import { companyLabels } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 import { getAdminDict, tx } from "@/i18n/admin";
 import { type JobInput, deleteJob, saveJob, setJobOpen } from "@/lib/admin/jobs";
+import { arNoun } from "@/lib/format";
 import { CAREER_AREAS, JOB_COMPANIES, JOB_EMPLOYMENT, areaLabels, employmentLabels } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 import { CharCount, ConfirmDelete, Field, LangTabs, Modal, Toggle, dateInputToIso, isoToDateInput, useAction } from "./controls";
@@ -26,6 +27,8 @@ export type JobRow = {
   postedAt: string;
   applications: number;
 };
+
+const APPLICATIONS = { one: "طلب واحد", two: "طلبان", plural: "طلبات", acc: "طلبًا", sing: "طلب" };
 
 const blank = (): JobInput => ({
   company: "holding",
@@ -134,7 +137,7 @@ export function JobsManager({ locale, jobs, openNew }: { locale: Locale; jobs: J
                     <div className="hidden items-center gap-2 md:flex">
                       {j.applications > 0 && (
                         <Badge tone="blue">
-                          <span className="num">{j.applications}</span> {t("applications", "طلبات")}
+                          <span className="num">{j.applications}</span> {t("applications", arNoun(j.applications, APPLICATIONS))}
                         </Badge>
                       )}
                       {!j.titleAr && <Badge tone="amber">{d.missingAr}</Badge>}

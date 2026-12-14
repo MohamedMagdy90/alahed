@@ -55,7 +55,7 @@ export function Footer({ locale, listing }: { locale: Locale; listing: boolean }
           <p className="mb-5 text-[0.9rem] font-medium text-leaf-300">{ar ? "تواصل معنا" : "Work with us"}</p>
           <h2 className="max-w-2xl text-balance font-display text-display-md font-normal leading-[1.08]">
             {ar
-              ? "تخطط لمشروع أو عملية إيقاف أو برنامج فحص؟ تحدّث مع فريقنا في الدوحة."
+              ? "هل تخطط لمشروع أو عملية إيقاف أو برنامج فحص؟ تحدّث إلى فريقنا في الدوحة."
               : "Planning a project, a shutdown or an inspection programme? Talk to our team in Doha."}
           </h2>
           <div className="mt-10 flex flex-wrap gap-3">
