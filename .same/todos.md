@@ -407,3 +407,6 @@
   a personal certificate (361), CVs (338, 339), DOPET CR + computer card (348/347), CR list, CEO office files, phone
   extensions, itinerary, drafts. Gaps 320,328,329,331,332,335,340,342-346,349,350,352,360,363,364,366 may be images (ID
   scans?) → owner to check via ?include=. Public-looking: Jassim Interview (295/367), breast-cancer flyers (278/280/281/330).
+  → Gaps resolved (owner pasted ?include=): 19 attachments of the same batch = DOPET photos, logos, building photo,
+    flyer image, "Jaber photo" (366), unclear "image" (360) / hash .gif (328) / "design" (340), and a calendar invite
+    "Interview between CEO and Lina" (.ics, 364 – may hold attendee emails). No ID scan by title. Batch total 49 files.
