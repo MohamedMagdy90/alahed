@@ -390,3 +390,5 @@
   21 changes: 2 messages, Nirav bio, 4 posts, partners inSubAr (owner EN names 3 companies → AR now too).
 - Reset 2026-12-14 08:15 mid-task: .git emptied, site.ts edits lost (re-applied from tmp/spec2.json), dev server
   auto-started (killed). Edit specs: tmp/rep.py + tmp/spec*.json (exact, counted replacements; never heredocs).
+- 2026-12-14: Group contact email → info@alahedholding.qa (contact.holding.email in site.ts; used by footer, Contact,
+  Governance "ethics & reporting"). Not in DB. Release 20261214-084701, verified live EN/AR (old address: 0 hits).
