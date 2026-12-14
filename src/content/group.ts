@@ -66,17 +66,17 @@ export const properties: { name: L10n; address: L10n; place: L10n; image: string
     name: { en: "Commercial building", ar: "المبنى التجاري" },
     address: { en: "Building 209, C Ring Road, Doha", ar: "مبنى 209، الطريق الدائري الثالث، الدوحة" },
     place: { en: "C Ring Road, Doha", ar: "الطريق الدائري الثالث، الدوحة" },
-    image: "/images/buildings/commercial.jpg",
+    image: "/images/buildings/building-209.jpg",
     alt: { en: "Al-Ahed commercial building, Doha", ar: "المبنى التجاري للعهد في الدوحة" },
-    camera: "rise",
+    camera: "pan",
   },
   {
     name: { en: "Legacy building", ar: "المبنى التاريخي" },
     address: { en: "Old Salata, the Group's former headquarters", ar: "السلطة القديمة، المقر الرئيسي السابق للمجموعة" },
     place: { en: "Old Salata, Doha", ar: "السلطة القديمة، الدوحة" },
-    image: "/images/buildings/legacy.jpg",
+    image: "/images/buildings/old-salata.jpg",
     alt: { en: "The Group's former headquarters in Old Salata, Doha", ar: "المقر الرئيسي السابق للمجموعة في السلطة القديمة، الدوحة" },
-    camera: "pan",
+    camera: "rise",
   },
 ];
 

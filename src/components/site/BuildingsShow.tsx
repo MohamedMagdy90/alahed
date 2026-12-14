@@ -29,8 +29,8 @@ import { cn } from "@/lib/utils";
  * dims a little underneath, and the incoming one settles from a slight zoom. Driven by one requestAnimationFrame
  * loop writing a single clip-path polygon (a staircase), so it costs one layer, not one copy per column.
  *
- * Camera: each photo has its own slow move (globals.css: bldpush, bldpan, bldrise): the tall commercial building
- * tilts from the street up to its roofline sign, so a portrait photo works inside the 4:3 frame.
+ * Camera: each photo has its own slow move (globals.css: bldpush, bldpan, bldrise): the tall legacy building
+ * (Old Salata) tilts from the street up to its roofline sign, so a portrait photo works inside the 4:3 frame.
  *
  * Timing follows the home hero: the progress line is a CSS animation and its end advances the slideshow, so the
  * line, the camera move and the auto-advance pause together (off screen, pause button, keyboard focus). Reduced
