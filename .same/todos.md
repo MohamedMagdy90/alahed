@@ -410,3 +410,14 @@
   → Gaps resolved (owner pasted ?include=): 19 attachments of the same batch = DOPET photos, logos, building photo,
     flyer image, "Jaber photo" (366), unclear "image" (360) / hash .gif (328) / "design" (340), and a calendar invite
     "Interview between CEO and Lina" (.ics, 364 – may hold attendee emails). No ID scan by title. Batch total 49 files.
+## 2026-12-14 — Unified name "Group Companies" + map HQ photo (owner request)
+- NAME RULE: the four companies as a set = "Group Companies" (capital C) / "شركات المجموعة" — headings, nav + mega menu,
+  footer column (was "Companies"/"الشركات"), breadcrumbs, company pages ("Other Group Companies"), contact, legal, home
+  facts (was "Operating companies"), leadership ("Group Companies leadership" / "قيادة شركات المجموعة"), careers heading + CTA.
+  Kept as descriptive prose: About "four wholly owned operating companies" (structure), news filter "All companies".
+- Home map (Footprint) Doha card: hq.jpg (dusk) → /images/buildings/headquarters.jpg (same as the slideshow).
+  hq.jpg is still used on the Leadership hero and the Careers "Commercial & corporate" tile → asked owner.
+- Reset before this task: .git emptied again → clone --no-checkout into /tmp, move .git in, then `git reset -q` (rebuilds
+  the index; without it every file shows as D). Deploy key was 644 → deploy.sh chmods it (SSH refuses before that).
+- Commits 3ebda32 + 628b107 pushed; releases 20261214-132854 then 20261214-134023 (live; 44 pages warm, 0 not 200).
+  Live check: 15 pages EN/AR 0 old wording; Playwright (tmp: /tmp/pw) map card = headquarters.jpg at 1440 EN/AR + 390.
