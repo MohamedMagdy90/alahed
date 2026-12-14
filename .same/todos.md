@@ -421,3 +421,16 @@
   the index; without it every file shows as D). Deploy key was 644 → deploy.sh chmods it (SSH refuses before that).
 - Commits 3ebda32 + 628b107 pushed; releases 20261214-132854 then 20261214-134023 (live; 44 pages warm, 0 not 200).
   Live check: 15 pages EN/AR 0 old wording; Playwright (tmp: /tmp/pw) map card = headquarters.jpg at 1440 EN/AR + 390.
+## 2026-12-14 — "Group Companies" everywhere + map HQ photo (owner: "one unified name")
+- EN "Group Companies" (capital C, as the owner wrote it) / AR "شركات المجموعة" wherever the four companies are named as
+  a set: home heading (was "Our companies"), nav + mega menu + mobile menu, footer column (was "Companies" / "الشركات"),
+  footer CTA, breadcrumbs, companies index/meta, "Other Group Companies", contact, legal (EN), home facts (was
+  "Operating companies"), leadership subheading + intro (was "Operating company leadership" / "الشركات التابعة"),
+  careers heading + home careers CTA (was "our four companies" / "شركاتنا الأربع"). Rule: keep using this name.
+  Left as plain description: about "wholly owned operating companies" (structure), news filter "All companies" (includes
+  the Holding itself).
+- Home map (Footprint) Doha card: hq.jpg (dusk) -> buildings/headquarters.jpg (= slideshow photo). hq.jpg still used on
+  the leadership hero + careers "Commercial & corporate" tile -> asked owner whether to swap those too.
+- Reset before this task: .git emptied -> restored (clone --no-checkout into /tmp, move .git, git reset). Key in
+  .deploy/ (deploy.sh chmods it). Commits 3ebda32 + 628b107 pushed; release 20261214-134023 (44 pages warm, 0 not 200).
+  Live check: 15 pages EN/AR, old wording 0 hits; map card image = headquarters.jpg EN/AR 1440 + EN 390, 0 errors.
