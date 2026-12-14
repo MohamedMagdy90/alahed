@@ -317,8 +317,12 @@
   containment, reduced motion, console) — local prod copy (tmp/local-start.sh, :3005) and live: 29/29.
   Note: the home page has 15 role=tab elements (company tabs) → scope to the buildings figure.
 - [x] Commit a2716e5, release 20261213-161155 (SKIP_BUILD of the tested build; schema unchanged; 44 pages warm).
-- [ ] Owner: confirm which photo is the commercial building (Building 209, C Ring Road) and which is the legacy
-      building (Old Salata). Assumed tower = commercial, arched = legacy; swap = exchange `image`/`alt`/`camera`.
+- [x] Owner (2026-12-14): tower with the AL-AHED sign = LEGACY building (Old Salata); arched façade with canopies =
+      COMMERCIAL building (209). Swapped image + camera (tower keeps "rise"); files renamed building-209.jpg /
+      old-salata.jpg (new URLs = no stale image cache). Order unchanged: HQ, commercial, legacy.
+- Domain decided (2026-12-14): www.alahedholding.qa (Routedge DNS). Go-live checklist once A @/www → 142.93.222.165:
+  nginx server_name (qa + www, later .com → 301), certbot, NEXT_PUBLIC_SITE_URL + rebuild, remove noindex header,
+  301 old WordPress URLs, sitemap to Search Console (TXT verify). .com: owner may also point A → us for the redirect.
 - Workspace reset again before this task: prisma/dev.db malformed → test DB rebuilt in /tmp (db push + seed).
 ## 2026-12-13 — Home "What we do" (oil drops) + "Where we're heading" (owner: oil-drop concept, wow factor)
 - Owner chose: include the investor figures (4,000+ employees, 95% on time and in full, 70+ yrs leadership) =
