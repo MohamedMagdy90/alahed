@@ -45,7 +45,7 @@ const en = {
   footer: {
     tagline: "Building Qatar's energy future since 1975 — through trusted brands, engineering excellence and independent assurance.",
     group: "The Group",
-    companies: "Companies",
+    companies: "Group Companies",
     investors: "Investors",
     ir: "Investor relations",
     reports: "Reports & disclosures",
