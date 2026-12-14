@@ -42,7 +42,7 @@ export default async function GovernancePage({ params }: P) {
 
   const esg = [
     { icon: Leaf, en: "Environment", ar: "البيئة", den: "Reducing the environmental footprint of our operations and supporting cleaner energy practices.", dar: "الحد من الأثر البيئي لعملياتنا ودعم ممارسات الطاقة الأنظف." },
-    { icon: Users, en: "People & communities", ar: "الأفراد والمجتمع", den: "Developing Qatari and international talent, and contributing to the communities where we work.", dar: "تطوير الكفاءات القطرية والدولية، والمساهمة في المجتمعات التي نعمل فيها." },
+    { icon: Users, en: "People & communities", ar: "الأفراد والمجتمع", den: "Developing Qatari and international talent, and contributing to the communities where we work.", dar: "تطوير الكفاءات القطرية والدولية، والإسهام في خدمة المجتمعات التي نعمل فيها." },
     { icon: Scale, en: "Governance", ar: "الحوكمة", den: "Ethical conduct, transparency and accountability in every decision.", dar: "السلوك الأخلاقي والشفافية والمساءلة في كل قرار." },
     { icon: ShieldCheck, en: "Qatar National Vision 2030", ar: "رؤية قطر الوطنية 2030", den: "Supporting the economic, human, social and environmental pillars of the national vision.", dar: "دعم الركائز الاقتصادية والبشرية والاجتماعية والبيئية للرؤية الوطنية." },
   ];
@@ -90,7 +90,7 @@ export default async function GovernancePage({ params }: P) {
             }
             intro={
               ar
-                ? "تشكّل هذه المبادئ أساس طريقة إدارتنا للمجموعة وعلاقتنا بالمساهمين والعملاء والشركاء."
+                ? "على هذه المبادئ تقوم إدارتنا للمجموعة وعلاقتنا بالمساهمين والعملاء والشركاء."
                 : "These principles underpin how we run the Group and how we work with shareholders, clients and partners."
             }
           />
@@ -179,7 +179,7 @@ export default async function GovernancePage({ params }: P) {
             }
             intro={
               ar
-                ? "تُدار عملياتنا وفق أنظمة متكاملة للصحة والسلامة والجودة والبيئة، بهدف إعادة كل فرد إلى منزله سالمًا كل يوم."
+                ? "تُدار عملياتنا وفق أنظمة متكاملة للصحة والسلامة والجودة والبيئة، هدفها أن يعود كل فرد إلى بيته سالمًا في نهاية كل يوم."
                 : "Our operations are managed through integrated health, safety, quality and environmental systems — with the goal of every person returning home safely, every day."
             }
           />

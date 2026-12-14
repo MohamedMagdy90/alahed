@@ -58,7 +58,7 @@ export default async function AboutPage({ params }: P) {
         }
         intro={
           ar
-            ? `منذ ${years} عامًا، تعمل العهد جنبًا إلى جنب مع المشغّلين والمقاولين في قطر، وتنمو معهم من شركة توريد واحدة إلى مجموعة متكاملة من أربع شركات.`
+            ? `منذ ${years} عامًا، تعمل العهد جنبًا إلى جنب مع المشغّلين والمقاولين في قطر، وتنمو معهم من شركة توريد واحدة إلى مجموعة متكاملة تضم أربع شركات.`
             : `For ${years} years, Al-Ahed has worked alongside Qatar's operators and contractors — growing with them from a single supply business into an integrated group of four companies.`
         }
       />
@@ -86,7 +86,7 @@ export default async function AboutPage({ params }: P) {
               <Reveal delay={0.08}>
                 <p className="text-pretty text-[1.02rem] leading-relaxed text-haze">
                   {ar
-                    ? "وفي عام 1981 تأسست دوبت لتضيف قدرات الهندسة والتوريد والإنشاء والصيانة، ثم تأسست بمكو للفحص عام 1987 لتقدّم الاختبارات غير الإتلافية والفحص المستقل. وفي عام 2000 أنشأت دوبت قسم المبيعات والتكنولوجيا الذي أصبح عام 2019 شركة دوبت للمبيعات والتكنولوجيا. وفي عام 2018 تأسست العهد القابضة شركةً أمًّا للمجموعة، استعدادًا لمرحلة جديدة من النمو والحوكمة."
+                    ? "وفي عام 1981 تأسست دوبت لتضيف إلى المجموعة قدرات الهندسة والتوريد والإنشاء والصيانة، ثم تأسست بمكو للفحص عام 1987 لتقدّم الاختبارات غير الإتلافية والفحص المستقل. وفي عام 2000 أنشأت دوبت قسم المبيعات والتكنولوجيا، الذي تحوّل عام 2019 إلى شركة دوبت للمبيعات والتكنولوجيا. وفي عام 2018 تأسست العهد القابضة شركةً أمًّا للمجموعة، استعدادًا لمرحلة جديدة من النمو والحوكمة."
                     : "DOPET followed in 1981, adding engineering, procurement, construction and maintenance capability, and PEMCO Inspection in 1987, bringing non-destructive testing and independent inspection. DOPET's Sales & Technology Division, formed in 2000, became DOPET Sales & Technologies in 2019. In 2018, Al-Ahed Holding was established as the Group's parent company, preparing for a new phase of growth and governance."}
                 </p>
               </Reveal>
@@ -104,7 +104,7 @@ export default async function AboutPage({ params }: P) {
             title={
               ar ? (
                 <>
-                  من 1975 <Em className="text-leaf-300">إلى الفصل القادم.</Em>
+                  من عام 1975 <Em className="text-leaf-300">إلى الفصل القادم.</Em>
                 </>
               ) : (
                 <>
@@ -195,7 +195,7 @@ export default async function AboutPage({ params }: P) {
         <div className="container">
           <SectionHeading
             eyebrow={ar ? "هيكل المجموعة" : "Group structure"}
-            title={ar ? "شركة أم واحدة، وأربع شركات مملوكة لها بالكامل." : "One parent company, four wholly owned operating companies."}
+            title={ar ? "شركة أم واحدة، وأربع شركات تشغيلية مملوكة لها بالكامل." : "One parent company, four wholly owned operating companies."}
             intro={holdingAbout[locale][1]}
           />
           <div className="mt-16 md:mt-20">
@@ -222,7 +222,7 @@ export default async function AboutPage({ params }: P) {
           <SectionHeading
             tone="dark"
             eyebrow={ar ? "الأصول والمرافق" : "Property & facilities"}
-            title={ar ? "قاعدة تشغيلية تمتد في أنحاء قطر." : "An operating base that spans Qatar."}
+            title={ar ? "قاعدة تشغيلية تمتد عبر أنحاء قطر." : "An operating base that spans Qatar."}
             intro={footprint.intro[locale]}
           />
 

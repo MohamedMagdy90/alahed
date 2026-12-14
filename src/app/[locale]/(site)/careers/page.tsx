@@ -39,15 +39,15 @@ export default async function CareersPage({ params }: P) {
   }));
 
   const pillars = [
-    { icon: ShieldCheck, en: "Safety first", ar: "السلامة أولًا", den: "We work safely, every day, on every site — and we look after one another.", dar: "نعمل بأمان كل يوم وفي كل موقع، ونهتم ببعضنا بعضًا." },
+    { icon: ShieldCheck, en: "Safety first", ar: "السلامة أولًا", den: "We work safely, every day, on every site — and we look after one another.", dar: "نعمل بأمان كل يوم وفي كل موقع، ويرعى بعضنا بعضًا." },
     { icon: GraduationCap, en: "Room to grow", ar: "فرص للنمو", den: "Everyone is treated fairly and given the opportunity to develop and progress.", dar: "نعامل الجميع بإنصاف ونمنحهم فرص التطور والتقدّم." },
     { icon: Handshake, en: "Integrity", ar: "النزاهة", den: "We keep our word and hold ourselves to the highest ethical standards.", dar: "نفي بوعودنا ونلتزم بأعلى المعايير الأخلاقية." },
     { icon: HardHat, en: "Teamwork", ar: "العمل الجماعي", den: "Open communication and collaboration, where the best ideas come from anywhere.", dar: "تواصل منفتح وتعاون مستمر، تبرز فيه الأفكار المتميزة من أي مكان." },
   ];
 
   const areas = [
-    { img: "/images/wellhead-dukhan.jpg", en: "Engineering & projects", ar: "الهندسة والمشاريع", den: "Project engineers, planners and project managers for EPIC and construction work.", dar: "مهندسو مشاريع ومخططون ومديرو مشاريع لأعمال الهندسة والتوريد والإنشاء." },
-    { img: "/images/fabrication.jpg", en: "Technical & workshop", ar: "الأعمال الفنية والورش", den: "Technicians, fabricators and service specialists in our workshops and on site.", dar: "فنيون ومتخصصون في التصنيع والخدمة في ورشنا وفي المواقع." },
+    { img: "/images/wellhead-dukhan.jpg", en: "Engineering & projects", ar: "الهندسة والمشاريع", den: "Project engineers, planners and project managers for EPIC and construction work.", dar: "مهندسو مشاريع ومخطِّطون ومديرو مشاريع في أعمال الهندسة والتوريد والتركيب والتشغيل والإنشاء." },
+    { img: "/images/fabrication.jpg", en: "Technical & workshop", ar: "الأعمال الفنية والورش", den: "Technicians, fabricators and service specialists in our workshops and on site.", dar: "فنيون وعمال تصنيع ومتخصصو خدمة في ورشنا وفي مواقع العمل." },
     { img: "/images/offshore.jpg", en: "Inspection & quality", ar: "الفحص والجودة", den: "Inspectors, NDT technicians and QA/QC professionals protecting asset integrity.", dar: "مفتشون وفنيو اختبارات غير إتلافية ومتخصصو ضمان الجودة لحماية سلامة الأصول." },
     { img: "/images/hq.jpg", en: "Commercial & corporate", ar: "الوظائف التجارية والمؤسسية", den: "Sales, finance, HR, procurement and other corporate functions.", dar: "المبيعات والمالية والموارد البشرية والمشتريات وغيرها من الوظائف المؤسسية." },
   ];
@@ -55,7 +55,7 @@ export default async function CareersPage({ params }: P) {
   const steps = [
     { en: "Apply", ar: "التقديم", den: "Submit your details and CV using the form below.", dar: "أرسل بياناتك وسيرتك الذاتية عبر النموذج أدناه." },
     { en: "Review", ar: "المراجعة", den: "Our HR team reviews every application carefully.", dar: "يراجع فريق الموارد البشرية كل طلب بعناية." },
-    { en: "Interview", ar: "المقابلة", den: "Shortlisted candidates are invited to meet the team.", dar: "ندعو المرشحين المؤهلين للقاء الفريق." },
+    { en: "Interview", ar: "المقابلة", den: "Shortlisted candidates are invited to meet the team.", dar: "ندعو المرشحين المختارين إلى مقابلة الفريق." },
     { en: "Offer", ar: "العرض الوظيفي", den: "Successful candidates receive an offer and onboarding plan.", dar: "يحصل المرشحون الناجحون على عرض وظيفي وخطة انضمام." },
   ];
 
@@ -66,7 +66,7 @@ export default async function CareersPage({ params }: P) {
         image="/images/workforce.jpg"
         eyebrow={ar ? "الوظائف" : "Careers"}
         crumbs={[{ label: ar ? "الوظائف" : "Careers" }]}
-        title={ar ? "اعمل في مواقع الطاقة في قطر، مع شركات تعمل فيها منذ 1975." : "Work on Qatar’s energy sites, with companies that have been there since 1975."}
+        title={ar ? "انضم إلى شركات تعمل في مواقع الطاقة القطرية منذ عام 1975." : "Work on Qatar’s energy sites, with companies that have been there since 1975."}
         intro={
           ar
             ? "نبحث عن أشخاص يشاركوننا الالتزام بالسلامة والجودة والتميّز، للعمل في مشاريع وخدمات تدعم قطاع الطاقة في قطر."
@@ -93,7 +93,7 @@ export default async function CareersPage({ params }: P) {
           <div className="lg:col-span-4">
             <p className="text-[0.95rem] font-medium text-leaf-700">{ar ? "الوظائف الشاغرة" : "Open roles"}</p>
             <h2 className="mt-4 text-balance font-display text-display-md font-normal text-ink">
-              {jobs.length > 0 ? (ar ? "نوظّف الآن." : "We’re hiring now.") : ar ? "لا توجد وظائف معلنة حاليًا." : "No roles advertised right now."}
+              {jobs.length > 0 ? (ar ? "لدينا وظائف شاغرة الآن." : "We’re hiring now.") : ar ? "لا توجد وظائف معلنة حاليًا." : "No roles advertised right now."}
             </h2>
             <p className="mt-5 max-w-sm text-pretty text-[1rem] leading-relaxed text-haze">
               {jobs.length > 0
@@ -101,7 +101,7 @@ export default async function CareersPage({ params }: P) {
                   ? "تقدّم لوظيفة محددة وسيصل طلبك مباشرة إلى فريق التوظيف مع اسم الوظيفة."
                   : "Apply for a specific role and your CV goes straight to the hiring team with the role attached."
                 : ar
-                  ? "نقرأ كل طلب عام، ونتواصل مع المرشحين عند فتح وظيفة تناسب خبراتهم."
+                  ? "نطّلع على كل طلب عام، ونتواصل مع المرشحين عند توفر وظيفة تناسب خبراتهم."
                   : "We read every general application and contact candidates when a matching role opens."}
             </p>
           </div>
@@ -179,7 +179,7 @@ export default async function CareersPage({ params }: P) {
         <div className="container">
           <SectionHeading
             eyebrow={ar ? "مجالات العمل" : "Areas of work"}
-            title={ar ? "الأعمال التي نوظّف لها في شركاتنا الأربع." : "The work we hire for across our four companies."}
+            title={ar ? "مجالات التوظيف في شركاتنا الأربع." : "The work we hire for across our four companies."}
           />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {areas.map((a, i) => (
@@ -199,7 +199,7 @@ export default async function CareersPage({ params }: P) {
       {/* Process */}
       <section className="relative overflow-hidden bg-ink py-24 text-white md:py-28">
         <div className="container relative">
-          <SectionHeading tone="dark" eyebrow={ar ? "كيف تتقدّم" : "How to apply"} title={ar ? "ما يحدث بعد إرسال سيرتك الذاتية." : "What happens after you send your CV."} />
+          <SectionHeading tone="dark" eyebrow={ar ? "كيف تتقدّم" : "How to apply"} title={ar ? "ماذا يحدث بعد إرسال سيرتك الذاتية؟" : "What happens after you send your CV."} />
           <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
             <span aria-hidden className="absolute inset-x-0 top-[7px] hidden h-px bg-white/15 md:block" />
             {steps.map((s, i) => (

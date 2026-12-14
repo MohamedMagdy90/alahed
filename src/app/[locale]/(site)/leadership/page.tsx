@@ -183,7 +183,7 @@ export default async function LeadershipPage({ params }: P) {
             }
             intro={
               ar
-                ? "التنفيذيون في الشركة القابضة، وقادة الشركات التابعة للمجموعة."
+                ? "كبار التنفيذيين في الشركة القابضة، وقيادات الشركات التابعة للمجموعة."
                 : "The holding company's executives, and the leaders of the Group's operating companies."
             }
           />

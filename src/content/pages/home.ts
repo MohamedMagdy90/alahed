@@ -34,7 +34,7 @@ export const heroHeadline: L10n<HeroSegment[]> = {
     { verb: 2, text: "ونفحص" },
     " ",
     { verb: 3, text: "ونجهّز" },
-    " منشآت الطاقة في قطر منذ عام 1975.",
+    "، في خدمة منشآت الطاقة في قطر منذ عام 1975.",
   ],
 };
 
@@ -42,15 +42,15 @@ export const heroHeadline: L10n<HeroSegment[]> = {
 export const heroCaption: Record<CompanyId, L10n> = {
   aatc: {
     en: "Exclusive agent in Qatar for John Crane, Sundyne, SPX FLOW, NOV and more than 30 other brands, with service centres in Ras Laffan and Doha.",
-    ar: "الوكيل الحصري في قطر لجون كرين وسندين وإس بي إكس فلو وإن أو في وأكثر من 30 علامة أخرى، مع مراكز خدمة في رأس لفان والدوحة.",
+    ar: "الوكيل الحصري في قطر لجون كرين وسندين وSPX FLOW وNOV وأكثر من 30 علامة تجارية أخرى، ولها مراكز خدمة في رأس لفان والدوحة.",
   },
   dopet: {
     en: "EPIC projects, shutdowns and maintenance for Qatar’s operators, onshore and offshore, since 1981.",
-    ar: "مشاريع الهندسة والتوريد والإنشاء، وعمليات الإيقاف والصيانة لمشغّلي الطاقة في قطر، في البر والبحر، منذ عام 1981.",
+    ar: "مشاريع الهندسة والتوريد والتركيب والتشغيل، وعمليات الإيقاف والصيانة لمشغّلي الطاقة في قطر، في البر والبحر، منذ عام 1981.",
   },
   dst: {
     en: "Engineered equipment from Emerson, Cameron, Aggreko and other leading oilfield suppliers. A DOPET division from 2000, a company since 2019.",
-    ar: "معدات هندسية من إيمرسون وكاميرون وأغريكو وغيرها من كبرى شركات حقول النفط. بدأت قسمًا في دوبت عام 2000، وأصبحت شركة مستقلة عام 2019.",
+    ar: "معدات هندسية من إيمرسون وكاميرون وأغريكو وغيرها من كبرى الشركات العالمية الموردة لحقول النفط. بدأت قسمًا ضمن دوبت عام 2000، ثم أصبحت شركة مستقلة عام 2019.",
   },
   pemco: {
     en: "Conventional and advanced non-destructive testing and inspection, 100% Qatari, since 1987.",
@@ -60,12 +60,12 @@ export const heroCaption: Record<CompanyId, L10n> = {
 
 export const aboutStatement: L10n = {
   en: "Al-Ahed began in 1975 by supplying equipment to Qatar’s young oil and gas industry. Today the Group’s four companies supply critical process equipment, build and maintain plants onshore and offshore, and independently inspect the assets that keep the country’s energy flowing.",
-  ar: "بدأت العهد عام 1975 بتوريد المعدات لقطاع النفط والغاز الناشئ في قطر. واليوم تورّد شركات المجموعة الأربع معدات العمليات الحيوية، وتبني المنشآت وتصونها في البر والبحر، وتفحص بشكل مستقل الأصول التي تحافظ على تدفق الطاقة في الدولة.",
+  ar: "بدأت العهد عام 1975 بتوريد المعدات لقطاع النفط والغاز الناشئ في قطر. واليوم تورّد شركات المجموعة الأربع معدات العمليات الحيوية، وتبني المنشآت وتصونها في البر والبحر، وتتولى الفحص المستقل للأصول التي تضمن استمرار تدفق الطاقة في الدولة.",
 };
 
 /** Concrete facts only (all present in the content files). */
 export const facts: { value: string; unit?: L10n; label: L10n }[] = [
-  { value: "1975", label: { en: "Founded in Doha", ar: "سنة التأسيس في الدوحة" } },
+  { value: "1975", label: { en: "Founded in Doha", ar: "تأسست في الدوحة" } },
   { value: "4", label: { en: "Operating companies", ar: "شركات تشغيلية" } },
   { value: "50+", label: { en: "International brands represented", ar: "علامة تجارية عالمية نمثّلها" } },
   { value: "3", label: { en: "OEM-linked service centres", ar: "مراكز خدمة مرتبطة بالمصنّعين" } },
@@ -74,7 +74,7 @@ export const facts: { value: string; unit?: L10n; label: L10n }[] = [
 
 export const sectorsSentence: L10n = {
   en: "We work across oil and gas, LNG, petrochemicals, refining, power and utilities, marine and offshore, and building and infrastructure.",
-  ar: "نعمل في قطاعات النفط والغاز، والغاز الطبيعي المسال، والبتروكيماويات، والتكرير، والكهرباء والمرافق، والعمليات البحرية، والمباني والبنية التحتية.",
+  ar: "نعمل في قطاعات النفط والغاز، والغاز الطبيعي المسال، والبتروكيماويات، والتكرير، والكهرباء والمرافق، والقطاع البحري والمنشآت البحرية، والمباني والبنية التحتية.",
 };
 
 /**
@@ -103,31 +103,31 @@ export const siteDetails: Record<string, { company: CompanyId | "holding"; text:
     { company: "pemco", text: { en: "PEMCO Inspection offices", ar: "مكاتب بمكو للفحص" } },
   ],
   salwa: [
-    { company: "dopet", text: { en: "DOPET head office, 16,600 m² yard, fabrication and valve shops, Street 25", ar: "المكتب الرئيسي لدوبت وساحة 16,600 م² وورش التصنيع والصمامات، شارع 25" } },
+    { company: "dopet", text: { en: "DOPET head office, 16,600 m² yard, fabrication and valve shops, Street 25", ar: "المكتب الرئيسي لدوبت، وساحة مساحتها 16,600 م²، وورش التصنيع والصمامات، شارع 25" } },
     { company: "dopet", text: { en: "Accommodation camps for 900 people, Streets 27 and 47", ar: "مساكن تتسع لـ900 فرد، الشارعان 27 و47" } },
     { company: "aatc", text: { en: "ESAB Service Centre, Street 47, Salwa Road", ar: "مركز خدمة إيساب، شارع 47، طريق سلوى" } },
     { company: "aatc", text: { en: "Al-Ahed John Crane Service Centre", ar: "مركز خدمة العهد – جون كرين" } },
   ],
   newdoha: [
-    { company: "dopet", text: { en: "3,200 m² fabrication shop with four 10 t cranes, Street 12", ar: "ورشة تصنيع 3,200 م² بأربع رافعات بحمولة 10 أطنان، شارع 12" } },
-    { company: "dopet", text: { en: "600 m² stainless steel and non-ferrous shop", ar: "ورشة 600 م² للفولاذ المقاوم للصدأ والمعادن غير الحديدية" } },
+    { company: "dopet", text: { en: "3,200 m² fabrication shop with four 10 t cranes, Street 12", ar: "ورشة تصنيع مساحتها 3,200 م² مجهزة بأربع رافعات حمولة كل منها 10 أطنان، شارع 12" } },
+    { company: "dopet", text: { en: "600 m² stainless steel and non-ferrous shop", ar: "ورشة مساحتها 600 م² للفولاذ المقاوم للصدأ والمعادن غير الحديدية" } },
     { company: "dopet", text: { en: "Yards of 21,300 m² (Street 12) and 10,000 m² (Street 1/2)", ar: "ساحتان بمساحة 21,300 م² (شارع 12) و10,000 م² (شارع 1/2)" } },
   ],
   raslaffan: [
     { company: "aatc", text: { en: "John Crane Service Centre, 1,152 m²: Qatar’s first dry gas seal repair and testing facility", ar: "مركز خدمة جون كرين، 1,152 م²: أول منشأة في قطر لإصلاح واختبار موانع تسرب الغاز الجاف" } },
     { company: "dopet", text: { en: "Valve service centre in partnership with Emerson, 600 m²", ar: "مركز خدمة صمامات بالشراكة مع إيمرسون، 600 م²" } },
-    { company: "dopet", text: { en: "27,000 m² yard, 8 km from Ras Laffan port", ar: "ساحة 27,000 م² على بعد 8 كم من ميناء رأس لفان" } },
+    { company: "dopet", text: { en: "27,000 m² yard, 8 km from Ras Laffan port", ar: "ساحة مساحتها 27,000 م² على بعد 8 كم من ميناء رأس لفان" } },
   ],
   alkhor: [{ company: "dopet", text: { en: "DOPET yard, 5,000 m²", ar: "ساحة دوبت، 5,000 م²" } }],
   dukhan: [
-    { company: "dopet", text: { en: "14,000 m² yard and a 650-person accommodation camp", ar: "ساحة 14,000 م² ومسكن يتسع لـ650 فردًا" } },
-    { company: "dopet", text: { en: "Turnaround and maintenance, Khatiya North, Main and South (from 2023)", ar: "الإيقاف والصيانة الشاملة، خطية الشمالية والرئيسية والجنوبية (منذ 2023)" } },
-    { company: "pemco", text: { en: "Radiography subcontract for QatarEnergy, 2024–2029", ar: "عقد من الباطن للتصوير الإشعاعي لقطر للطاقة، 2024–2029" } },
-    { company: "dopet", text: { en: "Hook-up of new KHUFF gas wells and Arab D gas-cap recycling wells", ar: "ربط آبار غاز الخف الجديدة وآبار إعادة تدوير غطاء الغاز العربي (د)" } },
+    { company: "dopet", text: { en: "14,000 m² yard and a 650-person accommodation camp", ar: "ساحة مساحتها 14,000 م² ومسكن يتسع لـ650 فردًا" } },
+    { company: "dopet", text: { en: "Turnaround and maintenance, Khatiya North, Main and South (from 2023)", ar: "أعمال الإيقاف والصيانة الشاملة في حقول خطية الشمالية والرئيسية والجنوبية (منذ عام 2023)" } },
+    { company: "pemco", text: { en: "Radiography subcontract for QatarEnergy, 2024–2029", ar: "عقد من الباطن لأعمال التصوير الإشعاعي لصالح قطر للطاقة، 2024–2029" } },
+    { company: "dopet", text: { en: "Hook-up of new KHUFF gas wells and Arab D gas-cap recycling wells", ar: "ربط آبار غاز الخف الجديدة وآبار إعادة تدوير القبة الغازية في مكمن عرب-د" } },
   ],
   karaana: [{ company: "dopet", text: { en: "DOPET storage yard, 74,000 m²", ar: "ساحة تخزين دوبت، 74,000 م²" } }],
   mesaieed: [
-    { company: "dopet", text: { en: "EPIC automation upgrade of NGL storage and loading facilities (from 2021)", ar: "مشروع تحديث أنظمة الأتمتة لمرافق تخزين وتحميل سوائل الغاز الطبيعي (منذ 2021)" } },
-    { company: "dopet", text: { en: "EPIC of a new MP steam boiler and DM water plant at QP Refinery", ar: "مشروع غلاية بخار جديدة ومحطة مياه منزوعة المعادن في مصفاة قطر للبترول" } },
+    { company: "dopet", text: { en: "EPIC automation upgrade of NGL storage and loading facilities (from 2021)", ar: "مشروع تحديث أنظمة الأتمتة لمرافق تخزين سوائل الغاز الطبيعي وتحميلها (منذ عام 2021)" } },
+    { company: "dopet", text: { en: "EPIC of a new MP steam boiler and DM water plant at QP Refinery", ar: "مشروع إنشاء غلاية بخار متوسطة الضغط ومحطة مياه منزوعة المعادن في مصفاة قطر للبترول" } },
   ],
 };

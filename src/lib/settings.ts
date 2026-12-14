@@ -34,7 +34,7 @@ export const defaultShare: ShareInfo = {
   noteEn:
     "Al-Ahed Holding is preparing for a proposed listing on the Qatar Stock Exchange. Any offering will be made only in accordance with the rules of the Qatar Financial Markets Authority.",
   noteAr:
-    "تستعد العهد القابضة لإدراج مقترح في بورصة قطر. ويتم أي طرح وفقًا لأحكام وقواعد هيئة قطر للأسواق المالية فقط.",
+    "تستعد العهد القابضة للإدراج المقترح في بورصة قطر، ولن يتم أي طرح إلا وفقًا لقواعد هيئة قطر للأسواق المالية.",
 };
 
 export type IrContact = {

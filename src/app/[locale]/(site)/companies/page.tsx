@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 const CHAIN = [
   { id: "aatc", en: "Supply & service", ar: "التوريد والخدمة", den: "Critical process equipment from global principals, with certified local service and repair.", dar: "معدات العمليات الحيوية من الشركاء العالميين، مع خدمات صيانة وإصلاح محلية معتمدة." },
-  { id: "dopet", en: "Build & maintain", ar: "الإنشاء والصيانة", den: "EPIC projects, construction, shutdowns and turnarounds, fabrication and skilled manpower.", dar: "مشاريع الهندسة والتوريد والإنشاء، وأعمال الإنشاء والإيقاف والصيانة الشاملة، والتصنيع والقوى العاملة الماهرة." },
-  { id: "pemco", en: "Inspect & assure", ar: "الفحص والضمان", den: "Independent inspection, NDT and quality assurance that protect asset integrity.", dar: "فحص مستقل واختبارات غير إتلافية وضمان جودة يحمي سلامة الأصول." },
-  { id: "dst", en: "Engineer & equip", ar: "الهندسة والتجهيز", den: "Valves, metering, wellhead, power and specialised equipment from the world's leading oilfield suppliers.", dar: "صمامات ووحدات قياس ومعدات رؤوس آبار وطاقة ومعدات متخصصة من كبرى الشركات العالمية لمعدات حقول النفط." },
+  { id: "dopet", en: "Build & maintain", ar: "الإنشاء والصيانة", den: "EPIC projects, construction, shutdowns and turnarounds, fabrication and skilled manpower.", dar: "مشاريع الهندسة والتوريد والتركيب والتشغيل، والإنشاءات، وعمليات الإيقاف والصيانة الشاملة، والتصنيع، والقوى العاملة الماهرة." },
+  { id: "pemco", en: "Inspect & assure", ar: "الفحص والتحقق", den: "Independent inspection, NDT and quality assurance that protect asset integrity.", dar: "فحص مستقل واختبارات غير إتلافية وضمان للجودة، تحمي جميعها سلامة الأصول." },
+  { id: "dst", en: "Engineer & equip", ar: "الهندسة والتجهيز", den: "Valves, metering, wellhead, power and specialised equipment from the world's leading oilfield suppliers.", dar: "صمامات ووحدات قياس ومعدات لرؤوس الآبار والطاقة ومعدات متخصصة من كبرى الشركات العالمية الموردة لحقول النفط." },
 ].sort((a, b) => companyRank(a.id) - companyRank(b.id));
 
 export default async function CompaniesPage({ params }: P) {
@@ -55,7 +55,7 @@ export default async function CompaniesPage({ params }: P) {
         }
         intro={
           ar
-            ? "تجمع العهد القابضة أربع شركات تشغيلية مملوكة لها بالكامل تكمل بعضها بعضًا، وتخدم معًا المشغّلين والمقاولين في قطاعات النفط والغاز والبتروكيماويات في قطر."
+            ? "تجمع العهد القابضة أربع شركات تشغيلية مملوكة لها بالكامل يكمّل بعضها بعضًا، وتخدم معًا المشغّلين والمقاولين في قطاعات النفط والغاز والبتروكيماويات في قطر."
             : "Al-Ahed Holding brings together four complementary, wholly owned operating companies that together serve operators and contractors across Qatar's oil, gas and petrochemical industries."
         }
         aside={
@@ -131,7 +131,7 @@ export default async function CompaniesPage({ params }: P) {
             title={
               ar ? (
                 <>
-                  نموذج متكامل <Em className="text-leaf-300">عبر دورة حياة الأصول.</Em>
+                  نموذج متكامل <Em className="text-leaf-300">يغطي دورة حياة الأصول.</Em>
                 </>
               ) : (
                 <>

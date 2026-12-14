@@ -42,11 +42,11 @@ export default async function InvestorsPage({ params }: P) {
 
   const highlights = [
     { en: "Heritage since 1975", ar: "إرث منذ عام 1975", den: "Five decades serving Qatar's energy sector, through every phase of its growth.", dar: "خمسة عقود في خدمة قطاع الطاقة القطري عبر جميع مراحل نموه." },
-    { en: "Integrated model", ar: "نموذج متكامل", den: "Four complementary, wholly owned companies covering supply, execution, engineered equipment and independent assurance.", dar: "أربع شركات متكاملة مملوكة بالكامل تغطي التوريد والتنفيذ والمعدات الهندسية والضمان المستقل." },
+    { en: "Integrated model", ar: "نموذج متكامل", den: "Four complementary, wholly owned companies covering supply, execution, engineered equipment and independent assurance.", dar: "أربع شركات متكاملة مملوكة بالكامل، تغطي التوريد والتنفيذ والمعدات الهندسية والفحص المستقل." },
     { en: "Long-standing clients", ar: "علاقات راسخة مع العملاء", den: "Relationships with Qatar's leading energy operators built over decades.", dar: "علاقات مع كبرى شركات الطاقة في قطر بُنيت على مدى عقود." },
     { en: "Global principals", ar: "شركاء عالميون", den: `Channel partnerships with ${principals} world-leading equipment manufacturers.`, dar: `شراكات مع ${principals} من كبرى الشركات العالمية المصنّعة للمعدات.` },
-    { en: "Governance & transparency", ar: "الحوكمة والشفافية", den: "A governance framework being strengthened in line with listed-company requirements.", dar: "إطار حوكمة يتعزّز بما يتوافق مع متطلبات الشركات المدرجة." },
-    { en: "Aligned with QNV 2030", ar: "متوافقة مع رؤية قطر 2030", den: "Supporting national priorities in energy, local capability and sustainable growth.", dar: "دعم الأولويات الوطنية في الطاقة وتنمية القدرات المحلية والنمو المستدام." },
+    { en: "Governance & transparency", ar: "الحوكمة والشفافية", den: "A governance framework being strengthened in line with listed-company requirements.", dar: "إطار حوكمة يجري تعزيزه وفق متطلبات الشركات المدرجة." },
+    { en: "Aligned with QNV 2030", ar: "انسجام مع رؤية قطر الوطنية 2030", den: "Supporting national priorities in energy, local capability and sustainable growth.", dar: "دعم الأولويات الوطنية في الطاقة وتنمية القدرات المحلية والنمو المستدام." },
   ];
 
   const steps = [
@@ -222,7 +222,7 @@ export default async function InvestorsPage({ params }: P) {
             <ArcsMark className="pointer-events-none absolute -bottom-20 -end-20 h-64 w-64 opacity-20" />
             <p className="eyebrow text-leaf-300">{ar ? "تنبيهات المستثمرين" : "Investor alerts"}</p>
             <p className="mt-4 font-display text-[1.5rem] leading-snug">
-              {ar ? "استلم الإعلانات والإفصاحات فور صدورها." : "Receive announcements and disclosures as they are released."}
+              {ar ? "تلقَّ الإعلانات والإفصاحات فور صدورها." : "Receive announcements and disclosures as they are released."}
             </p>
             <SubscribeForm locale={locale} list="ir" className="relative mt-8" />
           </Reveal>
@@ -253,7 +253,7 @@ export default async function InvestorsPage({ params }: P) {
         <div className="container mt-14">
           <p className="max-w-4xl border-t border-ink/10 pt-6 text-[0.82rem] leading-relaxed text-haze">
             {ar
-              ? "المعلومات الواردة في هذا القسم لأغراض إعلامية فقط، ولا تشكّل عرضًا أو دعوة لشراء أو الاكتتاب في أي أوراق مالية. وقد تتضمن بيانات تطلعية تخضع لمخاطر وعوامل عدم يقين. "
+              ? "المعلومات الواردة في هذا القسم لأغراض إعلامية فقط، ولا تشكّل عرضًا أو دعوة لشراء أي أوراق مالية أو الاكتتاب فيها. وقد تتضمن بيانات تطلعية تنطوي على مخاطر وعوامل عدم يقين. "
               : "The information in this section is provided for information purposes only and does not constitute an offer or invitation to purchase or subscribe for any securities. It may contain forward-looking statements that are subject to risks and uncertainties. "}
             <Link href={href(locale, "/legal/disclaimer")} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
               {ar ? "إخلاء المسؤولية" : "Disclaimer"}

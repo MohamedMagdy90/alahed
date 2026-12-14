@@ -39,7 +39,7 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", LegalDoc> = {
             "When you subscribe to news or investor alerts we store your email address, preferred language and the list you joined. We also collect limited technical information, such as browser type and pages visited, to keep the website secure and working properly.",
           ],
           ar: [
-            "نجمع المعلومات التي تختار تقديمها عبر نماذجنا، مثل الاسم والبريد الإلكتروني ورقم الهاتف والشركة ومحتوى رسالتك، وفي حالة طلبات التوظيف سيرتك الذاتية والبيانات المرتبطة بها.",
+            "نجمع المعلومات التي تختار تقديمها عبر نماذجنا، مثل الاسم والبريد الإلكتروني ورقم الهاتف والشركة ومحتوى رسالتك، إضافة إلى سيرتك الذاتية والبيانات المرتبطة بها في حالة طلبات التوظيف.",
             "وعند الاشتراك في الأخبار أو تنبيهات المستثمرين، نحتفظ ببريدك الإلكتروني ولغتك المفضلة ونوع القائمة. كما نجمع معلومات تقنية محدودة، مثل نوع المتصفح والصفحات التي تمت زيارتها، للحفاظ على أمان الموقع وحسن عمله.",
           ],
         },
@@ -49,7 +49,7 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", LegalDoc> = {
             "When you subscribe to our news updates we store your email address and preferred language. We also collect limited technical information, such as browser type and pages visited, to keep the website secure and working properly.",
           ],
           ar: [
-            "نجمع المعلومات التي تختار تقديمها عبر نماذجنا، مثل الاسم والبريد الإلكتروني ورقم الهاتف والشركة ومحتوى رسالتك، وفي حالة طلبات التوظيف سيرتك الذاتية والبيانات المرتبطة بها.",
+            "نجمع المعلومات التي تختار تقديمها عبر نماذجنا، مثل الاسم والبريد الإلكتروني ورقم الهاتف والشركة ومحتوى رسالتك، إضافة إلى سيرتك الذاتية والبيانات المرتبطة بها في حالة طلبات التوظيف.",
             "وعند الاشتراك في نشرة الأخبار، نحتفظ ببريدك الإلكتروني ولغتك المفضلة. كما نجمع معلومات تقنية محدودة، مثل نوع المتصفح والصفحات التي تمت زيارتها، للحفاظ على أمان الموقع وحسن عمله.",
           ],
         },
@@ -189,7 +189,7 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", LegalDoc> = {
             "Nothing on this website constitutes an offer, solicitation or invitation to buy or subscribe for any securities of Al-Ahed Holding in any jurisdiction. Any offering of securities will be made only by means of an official prospectus approved by the competent authorities, including the Qatar Financial Markets Authority.",
           ],
           ar: [
-            "لا يشكّل أي محتوى في هذا الموقع عرضًا أو التماسًا أو دعوة لشراء أو الاكتتاب في أي أوراق مالية للعهد القابضة في أي ولاية قضائية. ويتم أي طرح للأوراق المالية فقط من خلال نشرة إصدار رسمية معتمدة من الجهات المختصة، بما فيها هيئة قطر للأسواق المالية.",
+            "لا يشكّل أي محتوى في هذا الموقع عرضًا أو التماسًا أو دعوة لشراء أي أوراق مالية للعهد القابضة أو الاكتتاب فيها في أي ولاية قضائية. ولن يتم أي طرح للأوراق المالية إلا من خلال نشرة إصدار رسمية معتمدة من الجهات المختصة، ومنها هيئة قطر للأسواق المالية.",
           ],
         },
       },

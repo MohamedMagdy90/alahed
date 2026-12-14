@@ -9,7 +9,7 @@ export const holdingAbout: L10n<string[]> = {
     "The holding company provides long-term vision and strategic direction to its subsidiaries and actively oversees their day-to-day operations, while continuing to invest in companies that share its core values.",
   ],
   ar: [
-    "تأسست العهد القابضة عام 2018، وتضم أربع شركات تابعة مملوكة لها بالكامل. وقد بدأت الأعمال عام 1975 بنشاط متواضع في خدمة قطاع النفط والغاز في قطر، ثم توسّعت بإضافة خدمات مكمّلة لهذا القطاع: توفير العلامات العالمية للسوق المحلي، ومشاريع الهندسة والتوريد والإنشاء، والقوى العاملة، وعمليات الإيقاف، والاختبارات غير الإتلافية وغيرها.",
+    "تأسست العهد القابضة عام 2018، وتضم أربع شركات تابعة مملوكة لها بالكامل. وقد بدأت الأعمال عام 1975 بنشاط متواضع في خدمة قطاع النفط والغاز في قطر، ثم توسّعت بإضافة خدمات ترتبط بهذا القطاع، منها: توفير منتجات العلامات العالمية للسوق المحلية، ومشاريع الهندسة والتوريد والتركيب والتشغيل، والقوى العاملة، وعمليات الإيقاف، والاختبارات غير الإتلافية.",
     "وتوفّر الشركة القابضة الرؤية بعيدة المدى والتوجيه الاستراتيجي لشركاتها التابعة، وتشرف بفاعلية على عملياتها اليومية، وتواصل الاستثمار في الشركات التي تشاركها قيمها الأساسية.",
   ],
 };
@@ -89,7 +89,7 @@ export const footprint = {
   } as L10n,
   intro: {
     en: "A broad, strategically distributed operating base across Qatar keeps the Group close to its clients, speeds up mobilisation and supports efficient project delivery.",
-    ar: "قاعدة تشغيلية واسعة وموزّعة استراتيجيًا في أنحاء قطر تُبقي المجموعة قريبة من عملائها، وتسرّع التعبئة، وتدعم كفاءة تنفيذ المشاريع.",
+    ar: "قاعدة تشغيلية واسعة موزّعة استراتيجيًا في أنحاء قطر، تُبقي المجموعة قريبة من عملائها، وتسرّع نشر الفرق والمعدات، وتدعم كفاءة تنفيذ المشاريع.",
   } as L10n,
   places: [
     { en: "Salwa Industrial Area", ar: "المنطقة الصناعية" },
@@ -111,8 +111,8 @@ export const workshops: { value: string; title: L10n; body: L10n }[] = [
   },
   {
     value: "1,050 m²",
-    title: { en: "Machine shop", ar: "ورشة التشغيل الآلي" },
-    body: { en: "CNC, boring, drilling and high-precision threading.", ar: "التشغيل بالحاسب والتجويف والحفر والتسنين عالي الدقة." },
+    title: { en: "Machine shop", ar: "ورشة الخراطة" },
+    body: { en: "CNC, boring, drilling and high-precision threading.", ar: "الخراطة الرقمية (CNC) والتجويف والثقب والتسنين عالي الدقة." },
   },
   {
     value: "500 m²",
@@ -155,5 +155,5 @@ export const oemCentres: { name: string; place: L10n; area: L10n; company: Compa
 
 export const oemNote: L10n = {
   en: "OEM-aligned facilities expand aftermarket participation, strengthen customer access and support recurring service work.",
-  ar: "توسّع المرافق المرتبطة بالمصنّعين المشاركة في خدمات ما بعد البيع، وتعزّز الوصول إلى العملاء، وتدعم أعمال الخدمة المتكررة.",
+  ar: "تعزّز المرافق المرتبطة بالمصنّعين حضورنا في سوق خدمات ما بعد البيع، وتقرّبنا من العملاء، وتدعم أعمال الخدمة المتكررة.",
 };
