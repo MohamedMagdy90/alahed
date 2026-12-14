@@ -392,3 +392,9 @@
   auto-started (killed). Edit specs: tmp/rep.py + tmp/spec*.json (exact, counted replacements; never heredocs).
 - 2026-12-14: Group contact email → info@alahedholding.qa (contact.holding.email in site.ts; used by footer, Contact,
   Governance "ethics & reporting"). Not in DB. Release 20261214-084701, verified live EN/AR (old address: 0 hits).
+- 2026-12-14: ALL Group emails → info@alahedholding.qa (privacy policy, IR contact default, weather UA). Company pages keep
+  their own (sales@alahed.com.qa, dopet@dopet.com, pselvaraj@pemcondt.com). Release 20261214-085606.
+- DOMAINS (checked 2026-12-14): alahedholding.qa = Routedge (DNS ns1/ns2.routedge.net, parked page 209.59.138.143),
+  mail = Microsoft 365 (MX alahedholding-qa.mail.protection.outlook.com, SPF outlook, TXT MS=ms47274471).
+  alahedholding.com = old WordPress at SiteGround (DNS ns1/ns2.siteground.net, A 35.209.4.189, mail MX
+  mailspamprotection.com = SiteGround, SPF +a +mx). Go-live = change ONLY A @ / www → 142.93.222.165; never touch NS/MX/TXT.
