@@ -402,3 +402,8 @@
   mail = Microsoft 365 (MX alahedholding-qa.mail.protection.outlook.com, SPF outlook, TXT MS=ms47274471).
   alahedholding.com = old WordPress at SiteGround (DNS ns1/ns2.siteground.net, A 35.209.4.189, mail MX
   mailspamprotection.com = SiteGround, SPF +a +mx). Go-live = change ONLY A @ / www → 142.93.222.165; never touch NS/MX/TXT.
+- 2026-12-14 old-site exposure (owner pasted /wp-json/wp/v2/media?media_type=application list, 34 docs): a bulk upload on
+  2022-09-08 12:20–12:21 (IDs 319–367, user #1, folder 2022/09) holds a power of attorney (356), ID copies (357/358/359/362),
+  a personal certificate (361), CVs (338, 339), DOPET CR + computer card (348/347), CR list, CEO office files, phone
+  extensions, itinerary, drafts. Gaps 320,328,329,331,332,335,340,342-346,349,350,352,360,363,364,366 may be images (ID
+  scans?) → owner to check via ?include=. Public-looking: Jassim Interview (295/367), breast-cancer flyers (278/280/281/330).
