@@ -13,7 +13,7 @@ export const contact = {
     phone: "+974 4441 4022",
     phoneAlt: "+974 4441 4023",
     fax: "+974 4441 4021",
-    email: "executive.assistant@alahedholding.qa",
+    email: "info@alahedholding.qa",
   },
   socials: [
     { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/dopet" },
