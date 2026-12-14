@@ -119,7 +119,8 @@
       Rule: any new `grid gap-px bg-*` grid filled from data needs <GridFill>.
 - [ ] Owner: Chairman/Vice Chairman portraits on the old site are tiny (212 px / 545 px) → upload larger ones.
 - [ ] Owner: switch on Al-Mulla + Larem when the board composition is public (deck marked confidential); add photos.
-- [ ] Owner: messages say "1976" (site says 1975) and have small grammar slips (kept verbatim) → confirm/edit.
+- [x] Owner (2026-12-14): founding year is 1975 everywhere → live messages changed 1976 → 1975 (EN + AR).
+      English messages otherwise still verbatim (small grammar slips; Vice Chairman says "over four decades").
 - [ ] Owner: old WordPress media library is publicly listable (/wp-json/wp/v2/media) and exposes private files
       (ID copies, power of attorney, CVs) → remove/privatise on the old site.
 ## Content gaps to confirm with client
@@ -372,3 +373,20 @@
   loads (tmp/wwd-missing.mjs); no loading.tsx/error.tsx in the route. whatwedo-check now prints URL/title/
   sections/errors when it happens → read that before guessing.
 - [ ] Owner: PEMCO founding year (site says 1987, deck says incorporated independently in 1991).
+## 2026-12-14 — Founding year 1975 + Arabic proofreading (owner: "Arabic has too many typos… proper Arabic")
+- 1975 was already the only year in code; the 1976s were in the LIVE leadership messages (Setting "messages", EN+AR)
+  and in deploy/content-2026-11-23.js → both fixed. Check: grep -rn 1976 src deploy = only the fix script itself.
+- Arabic review of every string (src ~9,450 words + DB). Fixed: typo دوبيت; count grammar (lib/format arCount/arNoun:
+  1 / 2 / 3–10 plural / 11–99 singular acc. / 100+ by last two digits) in news results, reading time, yards, camps,
+  clients, "N more brands", admin counts; gender agreement; calques (قوى عاملة قوية، معدات الدوران، الأجهزة الدقيقة،
+  غطاء الغاز العربي (د)، البحرية المغمورة، شريك القناة، مزرعة خزانات، التشغيل الآلي for machine shop); preposition
+  errors (لشراء أو الاكتتاب في، التقى بـ); hero headline now grammatical ("نورّد ونبني ونفحص ونجهّز، في خدمة…").
+- ARABIC TERMINOLOGY (keep consistent): EPIC = الهندسة والتوريد والتركيب والتشغيل; EPC = الهندسة والتوريد والإنشاء;
+  instrumentation = أجهزة القياس والتحكم; rotating equipment = المعدات الدوّارة; machine shop / machining = الخراطة;
+  shutdowns & turnarounds = عمليات الإيقاف والصيانة الشاملة; marine & offshore = القطاع البحري والمنشآت البحرية;
+  independent assurance = الفحص المستقل (not ضمان); channel partner of the year = أفضل شريك توزيع للعام;
+  dye penetrant = السوائل النافذة; "receive" = تلقَّ (not استلم). Counts: always arCount/arNoun, never "${n} noun".
+- DB: deploy/arabic-2026-12-14.js (guarded exact replacements, idempotent). Backup pre-arabic-20261214-082454.db.
+  21 changes: 2 messages, Nirav bio, 4 posts, partners inSubAr (owner EN names 3 companies → AR now too).
+- Reset 2026-12-14 08:15 mid-task: .git emptied, site.ts edits lost (re-applied from tmp/spec2.json), dev server
+  auto-started (killed). Edit specs: tmp/rep.py + tmp/spec*.json (exact, counted replacements; never heredocs).
