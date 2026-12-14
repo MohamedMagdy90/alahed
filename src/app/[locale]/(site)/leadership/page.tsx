@@ -183,8 +183,8 @@ export default async function LeadershipPage({ params }: P) {
             }
             intro={
               ar
-                ? "كبار التنفيذيين في الشركة القابضة، وقيادات الشركات التابعة للمجموعة."
-                : "The holding company's executives, and the leaders of the Group's operating companies."
+                ? "كبار التنفيذيين في الشركة القابضة، وقيادات شركات المجموعة."
+                : "The holding company's executives, and the leaders of the Group Companies."
             }
           />
           {management.length === 0 && empty}
@@ -196,7 +196,7 @@ export default async function LeadershipPage({ params }: P) {
           )}
           {companyLeads.length > 0 && (
             <>
-              <h3 className="mt-16 text-[0.95rem] font-medium text-ink">{ar ? "قيادة الشركات التابعة" : "Operating company leadership"}</h3>
+              <h3 className="mt-16 text-[0.95rem] font-medium text-ink">{ar ? "قيادة شركات المجموعة" : "Group Companies leadership"}</h3>
               <CompanyLeaders people={companyLeads} locale={locale} />
             </>
           )}

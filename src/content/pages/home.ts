@@ -66,7 +66,7 @@ export const aboutStatement: L10n = {
 /** Concrete facts only (all present in the content files). */
 export const facts: { value: string; unit?: L10n; label: L10n }[] = [
   { value: "1975", label: { en: "Founded in Doha", ar: "تأسست في الدوحة" } },
-  { value: "4", label: { en: "Operating companies", ar: "شركات تشغيلية" } },
+  { value: "4", label: { en: "Group Companies", ar: "شركات المجموعة" } },
   { value: "50+", label: { en: "International brands represented", ar: "علامة تجارية عالمية نمثّلها" } },
   { value: "3", label: { en: "OEM-linked service centres", ar: "مراكز خدمة مرتبطة بالمصنّعين" } },
   { value: "171,500", unit: { en: "m²", ar: "م²" }, label: { en: "Workshops, yards and camps", ar: "ورش وساحات ومساكن" } },
@@ -84,7 +84,7 @@ export const sectorsSentence: L10n = {
  * Doha shows the Group's headquarters building; industrial areas show DOPET's own facilities where available.
  */
 export const siteGeo: Record<string, { lat: number; lon: number; image: string }> = {
-  doha: { lat: 25.2867, lon: 51.5333, image: "/images/hq.jpg" },
+  doha: { lat: 25.2867, lon: 51.5333, image: "/images/buildings/headquarters.jpg" },
   salwa: { lat: 25.1675, lon: 51.4394, image: "/images/facilities/dopet-valve-shop.jpg" },
   newdoha: { lat: 25.115, lon: 51.465, image: "/images/facilities/dopet-fabrication-shop.jpg" },
   raslaffan: { lat: 25.8575, lon: 51.5389, image: "/images/refinery-towers.jpg" },

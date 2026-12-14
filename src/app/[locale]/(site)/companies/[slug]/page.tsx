@@ -91,7 +91,7 @@ export default async function CompanyPage({ params }: P) {
         image={c.image}
         size="lg"
         eyebrow={ar ? "شركة تابعة للمجموعة" : "Group company"}
-        crumbs={[{ label: ar ? "شركات المجموعة" : "Group companies", href: href(locale, "/companies") }, { label: c.short[locale] }]}
+        crumbs={[{ label: ar ? "شركات المجموعة" : "Group Companies", href: href(locale, "/companies") }, { label: c.short[locale] }]}
         title={c.name[locale]}
         intro={c.tagline[locale]}
         aside={
@@ -286,7 +286,7 @@ export default async function CompanyPage({ params }: P) {
       {/* Other companies */}
       <section className="bg-pearl-50 py-24">
         <div className="container">
-          <p className="eyebrow mb-8 text-haze">{ar ? "شركات المجموعة الأخرى" : "Other group companies"}</p>
+          <p className="eyebrow mb-8 text-haze">{ar ? "شركات المجموعة الأخرى" : "Other Group Companies"}</p>
           <div className="grid gap-4 md:grid-cols-3">
             {others.map((o) => (
               <Link key={o.id} href={href(locale, `/companies/${o.slug}`)} className="group relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[2px] bg-ink-900 p-7 text-white">

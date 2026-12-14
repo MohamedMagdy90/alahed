@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params;
   const ar = locale === "ar";
   return {
-    title: ar ? "شركات المجموعة" : "Group companies",
+    title: ar ? "شركات المجموعة" : "Group Companies",
     description: ar
       ? "العهد للتجارة والمقاولات ودوبت وبمكو للفحص ودوبت للمبيعات والتكنولوجيا: أربع شركات متخصصة تغطي دورة حياة الأصول في قطاع الطاقة القطري."
       : "Al-Ahed Trading & Contracting, DOPET, PEMCO Inspection and DOPET Sales & Technologies: four specialist companies covering the asset life cycle in Qatar's energy sector.",
@@ -40,8 +40,8 @@ export default async function CompaniesPage({ params }: P) {
       <PageHero
         locale={locale}
         image="/images/refinery-towers.jpg"
-        eyebrow={ar ? "شركات المجموعة" : "Group companies"}
-        crumbs={[{ label: ar ? "شركات المجموعة" : "Group companies" }]}
+        eyebrow={ar ? "شركات المجموعة" : "Group Companies"}
+        crumbs={[{ label: ar ? "شركات المجموعة" : "Group Companies" }]}
         title={
           ar ? (
             <>

@@ -131,7 +131,7 @@ export default async function ContactPage({ params }: P) {
         <div className="container">
           <div className="mb-12 flex items-center gap-4">
             <p className="eyebrow flex items-center gap-3 text-leaf-700">
-              {ar ? "شركات المجموعة" : "Group companies"}
+              {ar ? "شركات المجموعة" : "Group Companies"}
             </p>
           </div>
           <div className="grid gap-px overflow-hidden rounded-[2px] border border-ink/10 bg-ink/10 sm:grid-cols-2 xl:grid-cols-4">

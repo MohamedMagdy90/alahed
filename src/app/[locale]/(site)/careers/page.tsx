@@ -179,7 +179,7 @@ export default async function CareersPage({ params }: P) {
         <div className="container">
           <SectionHeading
             eyebrow={ar ? "مجالات العمل" : "Areas of work"}
-            title={ar ? "مجالات التوظيف في شركاتنا الأربع." : "The work we hire for across our four companies."}
+            title={ar ? "مجالات التوظيف في شركات المجموعة الأربع." : "The work we hire for across the four Group Companies."}
           />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {areas.map((a, i) => (

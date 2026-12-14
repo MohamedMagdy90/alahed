@@ -37,7 +37,7 @@ export function Companies({ locale }: { locale: Locale }) {
       <div className="container">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 className="text-balance font-display text-display-lg font-normal text-ink lg:col-span-6">
-            {ar ? "شركات المجموعة" : "Our companies"}
+            {ar ? "شركات المجموعة" : "Group Companies"}
           </h2>
           <p className="text-pretty text-[1.05rem] leading-relaxed text-haze lg:col-span-6 lg:ps-10">
             {ar
@@ -46,7 +46,7 @@ export function Companies({ locale }: { locale: Locale }) {
           </p>
         </div>
 
-        <div role="tablist" aria-label={ar ? "شركات المجموعة" : "Group companies"} className="mt-14 grid grid-cols-4 border-b border-ink/10">
+        <div role="tablist" aria-label={ar ? "شركات المجموعة" : "Group Companies"} className="mt-14 grid grid-cols-4 border-b border-ink/10">
           {companies.map((c, i) => {
             const on = i === active;
             return (

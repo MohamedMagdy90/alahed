@@ -26,7 +26,7 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", LegalDoc> = {
   privacy: {
     title: { en: "Privacy policy", ar: "سياسة الخصوصية" },
     intro: {
-      en: "This policy explains how Al-Ahed Holding and its group companies collect, use and protect personal data submitted through this website.",
+      en: "This policy explains how Al-Ahed Holding and its Group Companies collect, use and protect personal data submitted through this website.",
       ar: "توضّح هذه السياسة كيفية جمع العهد القابضة وشركاتها التابعة للبيانات الشخصية المقدَّمة عبر هذا الموقع واستخدامها وحمايتها.",
     },
     sections: [
@@ -131,7 +131,7 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", LegalDoc> = {
         id: "ip",
         title: { en: "Intellectual property", ar: "الملكية الفكرية" },
         body: {
-          en: ["All content on this website — including text, images, logos and design — is owned by or licensed to Al-Ahed Holding and its group companies. Third-party trademarks belong to their respective owners. Content may not be reproduced without prior written permission."],
+          en: ["All content on this website — including text, images, logos and design — is owned by or licensed to Al-Ahed Holding and its Group Companies. Third-party trademarks belong to their respective owners. Content may not be reproduced without prior written permission."],
           ar: ["جميع محتويات هذا الموقع، بما في ذلك النصوص والصور والشعارات والتصميم، مملوكة للعهد القابضة وشركاتها التابعة أو مرخّصة لها. والعلامات التجارية للغير مملوكة لأصحابها. ولا يجوز نسخ أي محتوى دون إذن خطي مسبق."],
         },
       },
@@ -139,7 +139,7 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", LegalDoc> = {
         id: "links",
         title: { en: "Links to other websites", ar: "روابط المواقع الأخرى" },
         body: {
-          en: ["This website may link to third-party websites, including those of our principals and group companies. We are not responsible for the content or practices of external websites."],
+          en: ["This website may link to third-party websites, including those of our principals and Group Companies. We are not responsible for the content or practices of external websites."],
           ar: ["قد يتضمن هذا الموقع روابط لمواقع أطراف أخرى، بما في ذلك مواقع شركائنا وشركات المجموعة، ولا نتحمّل مسؤولية محتوى المواقع الخارجية أو ممارساتها."],
         },
       },
